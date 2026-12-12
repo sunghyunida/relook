@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
-<title>RE:LOOK — ISSUE No.02 · 1932년 양장, 2026년에도 입을 수 있을까?</title>
+<title>RE:LOOK — ISSUE No.04 · 트렌치 벨트, 묶는 위치가 룩을 바꾼다</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;900&display=swap" rel="stylesheet" />
@@ -319,7 +319,7 @@
 <div class="wrap">
 
   <div class="topbar">
-    <span>ISSUE <b id="topbar-issue">No.02</b> · 2026.12</span>
+    <span>ISSUE <b id="topbar-issue">No.04</b> · 2026.12</span>
     <span>AI LOOKBOOK PROMPT MAGAZINE</span>
     <span>SEOUL</span>
   </div>
@@ -340,7 +340,7 @@
 
 <div class="wrap">
   <div class="colophon">
-    <span id="colophon-issue">RE:LOOK — Issue No.02</span>
+    <span id="colophon-issue">RE:LOOK — Issue No.04</span>
     <span>AI Lookbook Prompt Magazine · Seoul</span>
   </div>
 </div>
@@ -409,9 +409,305 @@ var LAYOUTS = {
    바꾸려면 이 배열만 고치면 되고, 목차·섹션 번호는 자동 재계산.
    ================================================================ */
 var ISSUES = [
+
+  {
+    id: "issue-04", no: "04", label: "No.04",
+    switchMeta: "Latest · 실패 교정",
+    switchTitle: "트렌치 벨트, 묶는 위치가 룩을 바꾼다",
+    docTitle: "RE:LOOK — ISSUE No.04 · 트렌치 벨트, 묶는 위치가 룩을 바꾼다",
+    layout: "C",
+    sections: ["cover", "anatomy", "cuts", "vote", "prompts", "reel", "next", "sources"],
+    plan: {
+      material: "드라마 오피스룩 무드 (트렌치코트 출근룩)",
+      angle: "실패 교정", question: "같은 트렌치코트, 벨트 위치 하나로 출근룩이 달라질까?",
+      composition: { main: "look-back", detail: "waist-up-detail", cafe: "cafe-seated", hero: "car-door" },
+      videoFlow: "fail-fix",
+      revenue: "가격 미확인 — 확인 후 비슷한 코디 연결 검토",
+      disclosure: "AI 가상인물 고지 · 배우 닮음/장면 복제 금지 · 가격 미확인 명시",
+      qc: "메인컷 벨트 매듭이 등 뒤에 맺혀 앞 매듭 증거는 디테일·히어로컷이 담당. 히어로컷 톤이 다른 컷보다 어둡다."
+    },
+    cover: {
+      tag: "ISSUE No.04 · COVER STORY · 실패 교정 포맷",
+      headline: "트렌치 벨트,<br />묶는 <span class=\"yr\">위치</span>가<br />룩을 바꾼다",
+      sub: "드라마 오피스룩 무드, AI 룩북으로 다시 읽다",
+      deck: "같은 카멜 트렌치인데 어떤 날은 <b>주인공</b>이고 어떤 날은 그냥 출근복이다. 차이는 코트가 아니라 <b>벨트를 어디서 묶었는가</b>였다. 허리보다 살짝 위에서 매듭을 잡으면 긴 코트의 무게중심이 위로 올라간다.",
+      verdict: "트렌치는 사는 게 아니라 묶는 것이다. 매듭 위치가 실루엣의 절반을 결정한다.",
+      lines: [
+        { goto: "anatomy", label: "벨트 위치 해부", desc: "느슨하게, 허리에, 살짝 위에 — 세 위치의 차이" },
+        { goto: "cuts",    label: "컷 네 장, 역할 네 개", desc: "돌아보기 · 매듭 증거 · 카페 착석 · 차 문 히어로" },
+        { goto: "prompts", label: "그대로 복사하는 프롬프트", desc: "컷별 프롬프트 공개 · 영상 프롬프트 포함" },
+        { goto: "vote",    label: "묶는파 vs 푸는파", desc: "트렌치는 묶어야 완성인가, 풀어야 멋인가" }
+      ],
+      photo: {
+        img: "assets/issue04-main.svg",
+        alt: "횡단보도를 건너며 어깨 너머로 돌아보는 카멜 트렌치코트 차림의 AI 가상 모델 전신",
+        stampA: "RE:LOOK · COVER CUT 01",
+        stampB: "묶는 위치가 룩을 바꾼다",
+        caption: "<b>메인컷.</b> 횡단보도 중간에서 돌아보는 순간, 코트 자락의 움직임이 먼저 읽힌다. 다만 이 컷의 매듭은 등 뒤에 맺혀 있어 앞 매듭의 증거는 디테일컷이 맡는다."
+      }
+    },
+    cuts: {
+      lead: "컷마다 일이 정해져 있다. <b>예쁜 사진 네 장이 아니라, 질문 하나를 끝까지 끌고 가는 네 장</b>이다.",
+      pull: "“같은 코트인데 왜 어떤 날은 주인공일까?<br />답은 <em>매듭의 위치</em>였다.”",
+      qc: "메인컷은 돌아보기 구도라 넓은 라펠이 거의 보이지 않고 매듭이 등 뒤에 있다. 카페 컷은 코트를 의자에 걸친 상태라 벨트 구조는 디테일·히어로컷에서 확인해야 한다. 히어로컷은 비에 젖은 보도라 다른 컷보다 톤이 어둡다.",
+      items: [
+        { img: "assets/issue04-main.svg", alt: "횡단보도에서 돌아보는 트렌치코트 전신 메인컷",
+          role: "Hook · 메인컷", title: "돌아보는 순간", promptKey: "main",
+          text: "정면 워킹이 아니라 돌아보기로 시작한다. 코트 자락이 흔들리는 순간이 드라마 오피스룩의 공기를 만든다." },
+        { img: "assets/issue04-belt.svg", alt: "트렌치코트 벨트 매듭을 묶는 양손 클로즈업",
+          role: "Evidence · 벨트 디테일컷", title: "매듭이 증거다", promptKey: "belt",
+          text: "양손이 허리 살짝 위에서 매듭을 잡는 장면. 이 호의 질문에 대한 답이 이 한 장에 있다." },
+        { img: "assets/issue04-cafe.svg", alt: "카페 창가에서 커피잔을 든 아이보리 블라우스 착석컷",
+          role: "Reveal · 카페컷", title: "코트를 벗으면", promptKey: "cafe",
+          text: "코트를 의자에 걸치면 아이보리 블라우스와 가방만 남는다. 트렌치 룩의 안쪽이 단정해야 벗은 뒤에도 룩이 유지된다." },
+        { img: "assets/issue04-hero.svg", alt: "검은 세단에서 내리는 트렌치코트 전신 히어로컷",
+          role: "Save · 히어로컷", title: "차 문이 열리는 순간", promptKey: "hero",
+          text: "앞 매듭, 넓은 라펠, 코트 자락까지 한 번에 읽히는 저장용 완성본. 메인컷과 구도를 확실히 분리했다." }
+      ]
+    },
+    anatomy: {
+      title: "벨트 위치 해부", en: "Belt anatomy",
+      lead: "트렌치의 인상을 바꾸는 건 소재보다 <b>매듭의 높이</b>다. 아래로 처지면 무게가 아래에 쌓이고, 살짝 올리면 긴 코트에서도 허리선이 살아난다.",
+      bars: [
+        { item: "벨트 풀고 입기", desc: "코트 자락이 자유롭지만 실루엣이 넓게 퍼진다",
+          value: "넓게", valueClass: "word", width: 52 },
+        { item: "허리선에 묶기", desc: "가장 무난한 위치. 단정하지만 드라마는 약하다",
+          value: "단정", valueClass: "word", width: 74 },
+        { item: "허리 살짝 위에 묶기", desc: "무게중심이 올라가 다리 라인이 길게 읽힌다",
+          value: "위로", valueClass: "word", width: 92, rose: true }
+      ],
+      ratio: { big: "3 cm",
+        text: "편집부의 판정은 허리보다 3cm 위. 그만큼만 올려도 긴 코트의 비율이 달라진다. 막대는 실측이 아니라 사진에서 읽히는 인상의 상대 강도다." },
+      note: "트렌치코트와 블라우스의 가격은 확인되지 않아 이 호에는 가격 숫자를 싣지 않았다. 게시 전 공식몰에서 가격과 판매 여부를 재확인하고, 동일 상품이 확인되지 않으면 비슷한 코디로 표기한다.",
+      items: [
+        { n: "A", name: "카멜 벨티드 트렌치코트", desc: "무릎 아래 기장과 넓은 라펠. 벨트 매듭 위치가 이 룩의 서명이다.", tag: "Signature", hot: true },
+        { n: "B", name: "아이보리 실크 블라우스", desc: "코트를 벗은 뒤에도 단정함을 유지하는 안쪽 레이어.", tag: "베이스" },
+        { n: "C", name: "차콜 스트레이트 팬츠", desc: "코트 자락 아래에서 다리 라인을 곧게 이어준다.", tag: "베이스" },
+        { n: "D", name: "다크브라운 로퍼 · 핸드백", desc: "카멜과 같은 온도대의 브라운으로 묶어 색을 정리한다.", tag: "정리" }
+      ],
+      reality: [
+        { k: "Reality 01 · 추천", title: "매듭은 앞, 끝은 짧게",
+          text: "매듭을 앞에 두고 끈 끝을 짧게 떨어뜨리면 시선이 허리에 모인다. 끈이 길게 날리면 룩이 산만해진다." },
+        { k: "Reality 02", title: "풀 때는 소매를 걷어라",
+          text: "벨트를 풀고 입을 거면 소매를 한 번 걷어 손목을 보여주는 편이 실루엣의 무게를 덜어준다." },
+        { k: "Reality 03", title: "안쪽은 단정하게",
+          text: "카페에서 코트를 벗는 순간까지가 룩이다. 블라우스와 가방 색을 코트와 같은 온도대로 맞춘다." }
+      ]
+    },
+    prompts: {
+      lead: "이 지면의 컷은 전부 문장에서 나왔다. <b>컷 카드에서 바로 복사하거나, 탭을 골라 복사하면 그대로 다시 찍을 수 있다.</b> 인물은 배우를 닮지 않는 가상 모델로 고정하고, 코디·장면·카메라·금지 조건을 분리해 적는 것이 핵심이다.",
+      items: [
+        { key: "main", tab: "메인컷", title: "메인컷 — 훅", sub: "횡단보도에서 돌아보는 트렌치 전신",
+          text: "Vertical 9:16 photorealistic Korean fashion magazine cover cut, drama office-look mood.\n\nFictional adult Korean AI virtual model in her late 20s, not resembling any real actress. Shoulder-length dark hair with soft waves, calm natural makeup, clean skin.\n\nOutfit: long camel-beige belted trench coat below the knee, wide lapels, waist belt tied in a neat front knot slightly above the natural waist, ivory silk blouse, charcoal straight trousers, dark brown pointed loafers, structured dark brown handbag.\n\nScene: Seoul crosswalk in soft morning light, blurred office buildings, no readable signs.\n\nComposition: full body mid-crossing, turning her head back over her shoulder toward camera, coat hem moving, loafers fully visible with floor margin, negative space at top for cover headline.\n\nNo text, no logo, no watermark, no actress likeness, no copied drama scene, correct hands, no cropped shoes, no plastic skin." },
+        { key: "belt", tab: "벨트 디테일", title: "벨트 디테일 — 증거", sub: "양손이 매듭을 잡는 클로즈업",
+          text: "Vertical photorealistic fashion magazine detail cut, crop from chest to hips.\n\nSame fictional AI virtual model, camel-beige trench coat with wide lapels, ivory silk blouse underneath. Both hands tying the trench coat belt into a neat knot slightly above the natural waist, belt texture and lapel folds sharp, correct fingers.\n\nSoft morning daylight, blurred street background, no readable signs.\nNo text, no logo, no watermark, no actress likeness, no plastic skin, no extra fingers." },
+        { key: "cafe", tab: "카페컷", title: "카페컷 — 안쪽 공개", sub: "코트를 벗은 뒤의 단정함",
+          text: "Vertical photorealistic fashion magazine photo, waist-up three-quarter view, frame cropped at the hips so no legs or shoes are visible.\n\nSame fictional AI virtual model seated at a small cafe table by a bright window, ivory silk blouse, camel trench coat draped over the back of her chair behind her, structured dark brown handbag on the table. She holds a plain coffee cup with both hands, correct fingers.\n\nSoft morning daylight, blurred cafe interior, no readable text.\nNo text, no logo, no watermark, no actress likeness, no plastic skin, no shoes in frame." },
+        { key: "hero", tab: "히어로컷", title: "히어로컷 — 저장용 완성본", sub: "차 문에서 내리는 전신",
+          text: "Vertical photorealistic fashion magazine hero cut, full body, low three-quarter angle.\n\nSame fictional AI virtual model stepping out of the rear door of a dark sedan at a modern office building entrance, one dark brown loafer on the pavement, camel trench coat flowing, front belt knot and wide lapels visible, ivory blouse, charcoal trousers, structured handbag in hand, both loafers fully visible.\n\nEditorial drama mood, soft daylight, realistic fabric texture.\nNo text, no logo, no watermark, no actress likeness, no copied drama scene, correct hands, no cropped shoes, no plastic skin." },
+        { key: "video", tab: "영상 프롬프트", title: "영상 프롬프트 — 12~15초 릴스", sub: "실패 컷 선행, 매듭 교정으로 끝낸다",
+          text: "Vertical 9:16 fashion reel, 12 to 15 seconds, Seoul crosswalk and office entrance, no readable signs.\n\nSame fictional AI virtual model, camel belted trench coat, ivory silk blouse, charcoal trousers, dark brown loafers and handbag.\n\nShot plan:\n0-2s: full body with belt hanging loose and low, coat silhouette wide and heavy, she looks down at the belt.\n2-5s: close-up of both hands retying the belt knot slightly above the waist.\n5-9s: she crosses the street, turns back over her shoulder, coat hem moving.\n9-12s: waist-up close-up, calm smile, she says in Korean: “묶는 위치가 룩이야.”\n12-15s: she steps out of a dark sedan, full body, front knot visible.\n\nStyle: editorial drama office-look mood, soft morning light, realistic fabric texture.\nNo text, no logo, no watermark, no actress likeness, no copied drama scene, correct hands, no plastic skin." }
+      ],
+      formula: [
+        { k: "01 · Subject",  text: "가상 모델의 인상과 헤어를 고정한다. 배우 닮음은 처음부터 금지." },
+        { k: "02 · Outfit",   text: "벨트 매듭 위치처럼 룩을 결정하는 한 가지를 숫자로 적는다." },
+        { k: "03 · Scene",    text: "횡단보도, 카페, 차 문처럼 장면이 바뀌어도 코트는 같은 구조로." },
+        { k: "04 · Camera",   text: "돌아보기 전신은 로퍼 여백까지, 디테일은 양손과 매듭이 한 프레임에." },
+        { k: "05 · Negative", text: "텍스트·로고·장면 복제·손가락 오류·플라스틱 피부를 나열." }
+      ]
+    },
+    reel: {
+      lead: "영상은 아직 찍지 않는다. <b>구조가 검증된 뒤에 생성한다.</b> 첫 2초에 실패한 실루엣이 보이지 않으면 교정의 재미가 성립하지 않는다.",
+      shots: [
+        { time: "0–2초",   tag: "Fail",      hot: true, text: "벨트가 아래로 처진 전신, 실루엣이 무겁다.", line: "“왜 주인공이 아니지?”" },
+        { time: "2–5초",   tag: "Fix",       text: "양손 클로즈업, 매듭을 허리 살짝 위로 다시 묶는다." },
+        { time: "5–9초",   tag: "Look back", text: "횡단보도를 건너며 돌아보기, 코트 자락이 움직인다." },
+        { time: "9–12초",  tag: "Close-up",  text: "얼굴 클로즈업, 짧은 한마디로 판정을 던진다.", line: "“묶는 위치가 룩이야.”" },
+        { time: "12–15초", tag: "Hero",      hot: true, text: "차 문에서 내리는 전신으로 끝낸다.", line: "“묶는파 vs 푸는파”" }
+      ]
+    },
+    vote: {
+      lead: "트렌치는 묶어야 완성인가, 풀어야 멋인가. <b>한쪽을 눌러 판정을 내려 보자.</b>",
+      options: [
+        { side: "tied", img: "assets/issue04-belt.svg", alt: "벨트 매듭 클로즈업", pos: "50% 45%",
+          team: "Team Tied · 매듭 위로", label: "묶는파" },
+        { side: "open", img: "assets/issue04-main.svg", alt: "돌아보는 트렌치 전신", pos: "50% 30%",
+          team: "Team Open · 자락 자유롭게", label: "푸는파" }
+      ],
+      resultDefault: "편집부의 판정은 묶는파. 당신의 판정은?",
+      verdicts: {
+        tied: "당신의 판정은 <em>묶는파</em>. 편집부와 같은 판정이다 — 매듭을 허리 살짝 위로 올리는 것만으로 긴 코트의 무게중심이 올라가고, 출근룩이 장면이 된다.",
+        open: "당신의 판정은 <em>푸는파</em>. 맞는 말이다 — 자락이 자유로울 때 트렌치는 가장 드라마답게 움직인다. 다만 그 자유는 안쪽 레이어가 단정할 때만 멋으로 읽힌다는 게 편집부의 반론."
+      }
+    },
+    next: {
+      title: "다음 호 예고",
+      lead: "포맷은 검증 순서대로 싣는다. 추천순이다.",
+      items: [
+        { b: "예산 3단계 재현",        span: "하이엔드, 현실, 가성비 버전 중 고르게 만들기" },
+        { b: "7초 상황극",             span: "가상 모델에게 성격과 말투를 붙이기" },
+        { b: "코디 해부",              span: "소재와 실루엣을 짧게 설명해 강의로 연결하기" },
+        { b: "AI 실패와 교정 과정",    span: "망한 컷을 보여주고 고치는 과정 자체를 재미로" }
+      ]
+    },
+    sources: [
+      { h: "영감 출처", text: "드라마 오피스룩의 트렌치코트 출근 무드를 참고해 코디 구조를 재해석한 콘텐츠다. 실제 배우 본인이 아니고 얼굴과 연기 장면을 복제하지 않았다. 같은 옷이 아니라 같은 분위기를 재현하는 것이 원칙이다." },
+      { h: "AI 고지",   text: "RE:LOOK의 모든 인물 이미지는 AI로 생성된 가상인물입니다. SNS 게시 시 AI 생성 라벨과 캡션 고지를 함께 적용합니다." },
+      { h: "가격 표기", text: "트렌치코트와 블라우스의 가격은 확인되지 않아 이 호에는 가격 숫자를 싣지 않았다. 게시 전 공식몰에서 가격과 판매 여부를 재확인한다." }
+    ]
+  },
+
+
+  {
+    id: "issue-03", no: "03", label: "No.03",
+    switchMeta: "Archive · 조명 비교",
+    switchTitle: "무대에서 반짝인 은색 재킷, 낮에도 입을까?",
+    docTitle: "RE:LOOK — ISSUE No.03 · 무대에서 반짝인 은색 재킷, 낮에도 입을까?",
+    layout: "B",
+    sections: ["cover", "prompts", "cuts", "anatomy", "reel", "vote", "next", "sources"],
+    plan: {
+      material: "아이돌 무대 패션 무드 (실버 스팽글 재킷)",
+      angle: "조명 비교", question: "무대 조명에서 반짝인 은색 재킷, 낮 거리에서도 입을 수 있을까?",
+      composition: { main: "mirror-prep", detail: "waist-up-detail", daylight: "side-tracking", hero: "stair-descent" },
+      videoFlow: "transformation",
+      revenue: "가격 미확인 — 확인 후 비슷한 코디 연결 검토",
+      disclosure: "AI 가상인물 고지 · 실존 아이돌 닮음 금지 · 가격 미확인 명시",
+      qc: "메인컷 상단 여백이 레터박스처럼 읽힘. 컷 간 리브 색상(검정/회색) 불일치, 히어로컷 스커트 플레어 과장."
+    },
+    cover: {
+      tag: "ISSUE No.03 · COVER STORY · 조명 비교 포맷",
+      headline: "무대에서 반짝인<br /><span class=\"num\">은색 재킷</span>,<br />낮에도 입을까?",
+      sub: "아이돌 무대 패션 무드, AI 룩북으로 다시 읽다",
+      deck: "실버 스팽글 재킷은 <b>조명이 있을 때</b> 완성되는 옷이다. 그런데 낮 거리로 나오면 어떻게 될까. 같은 재킷을 대기실 거울 앞, 낮 거리, 무대 계단에서 각각 찍어 <b>빛이 룩을 얼마나 바꾸는지</b> 비교한다.",
+      verdict: "반짝임은 재킷의 것이 아니라 조명의 것이다. 낮에는 블랙 베이스가 룩을 지탱한다.",
+      lines: [
+        { goto: "prompts", label: "그대로 복사하는 프롬프트", desc: "이번 호는 프롬프트부터 — 컷별 프롬프트 공개" },
+        { goto: "cuts",    label: "컷 네 장, 역할 네 개", desc: "거울 준비 · 지퍼 증거 · 낮 거리 · 계단 히어로" },
+        { goto: "anatomy", label: "조명 해부: 무대 vs 낮", desc: "같은 재킷, 빛에 따라 달라지는 인상" },
+        { goto: "vote",    label: "무대파 vs 거리파", desc: "이 재킷은 무대 전용인가, 낮에도 가능한가" }
+      ],
+      photo: {
+        img: "assets/issue03-main.svg",
+        alt: "대기실 거울 앞에서 실버 스팽글 재킷 지퍼를 올리는 AI 가상 모델과 거울 속 전신",
+        stampA: "RE:LOOK · COVER CUT 01",
+        stampB: "반짝임은 조명의 것",
+        caption: "<b>메인컷.</b> 거울 앞 준비 장면으로 시작한다. 실물과 거울 속 전신이 함께 읽히지만, 상단 여백이 어두운 띠처럼 보여 표지 여백으로는 과하다 — 다음 생성에서 고칠 지점이다."
+      }
+    },
+    cuts: {
+      lead: "컷마다 일이 정해져 있다. <b>예쁜 사진 네 장이 아니라, 질문 하나를 끝까지 끌고 가는 네 장</b>이다.",
+      pull: "“반짝임은 재킷의 것일까, 조명의 것일까?<br />낮 거리 컷이 <em>답</em>을 준다.”",
+      qc: "메인컷 상단의 빈 띠와 보조 거울의 중복 반사가 시선을 분산시킨다. 디테일·낮 거리 컷의 리브가 회색, 메인·히어로 컷은 검은색이라 세트 내 디테일이 완전히 같지 않다. 히어로컷은 스커트 플레어가 과장되고 뒤발 로퍼가 부분적으로 가려진다.",
+      items: [
+        { img: "assets/issue03-main.svg", alt: "거울 앞에서 준비하는 실버 재킷 전신 메인컷",
+          role: "Hook · 메인컷", title: "거울 앞 준비", promptKey: "main",
+          text: "무대에 오르기 전 거울 앞. 실물과 반사가 함께 보여 변신 직전의 긴장이 읽힌다." },
+        { img: "assets/issue03-detail.svg", alt: "실버 스팽글 재킷 지퍼를 올리는 손 클로즈업",
+          role: "Evidence · 지퍼 디테일컷", title: "스팽글의 증거", promptKey: "detail",
+          text: "지퍼를 올리는 손과 스팽글 질감이 선명한 컷. 반짝임의 재료가 무엇인지 보여준다." },
+        { img: "assets/issue03-daylight.svg", alt: "낮 거리를 걷는 실버 재킷 측면 전신",
+          role: "Reveal · 낮 거리컷", title: "조명 없는 낮", promptKey: "daylight",
+          text: "이 호의 판정 컷. 햇빛 아래서도 스팽글이 강하게 반짝여, 낮에는 블랙 베이스의 단정함이 룩을 지탱해야 한다." },
+        { img: "assets/issue03-hero.svg", alt: "무대 계단을 내려오는 실버 재킷 전신 히어로컷",
+          role: "Save · 히어로컷", title: "계단 위 조명", promptKey: "hero",
+          text: "차가운 스포트라이트 아래 계단을 내려오는 전신. 메인컷의 거울 구도와 확실히 분리한 저장용 완성본." }
+      ]
+    },
+    anatomy: {
+      title: "조명 해부", en: "Stage vs daylight",
+      lead: "같은 재킷인데 빛이 바뀌면 옷의 성격이 바뀐다. <b>무대에서는 반짝임이 주인공, 낮에서는 블랙 베이스가 주인공</b>이다.",
+      bars: [
+        { item: "무대 조명 아래 스팽글", desc: "차가운 스포트라이트가 반짝임을 증폭한다",
+          value: "증폭", valueClass: "word", width: 96, rose: true },
+        { item: "대기실 거울 앞", desc: "전구 빛에서는 반짝임보다 준비의 긴장이 읽힌다",
+          value: "긴장", valueClass: "word", width: 68 },
+        { item: "낮 거리 햇빛 아래", desc: "반짝임이 남아 있어 블랙 베이스가 룩을 정리해야 한다",
+          value: "정리", valueClass: "word", width: 58 }
+      ],
+      ratio: { big: "1 : 3",
+        text: "재킷 하나, 빛 세 가지. 막대는 실측이 아니라 사진에서 읽히는 인상의 상대 강도다. 낮에 입으려면 이너와 하의를 전부 블랙으로 눌러 반짝임의 자리를 하나로 제한하는 것이 편집부의 판정이다." },
+      note: "실버 재킷과 스커트의 가격은 확인되지 않아 이 호에는 가격 숫자를 싣지 않았다. 게시 전 공식몰에서 가격과 판매 여부를 재확인하고, 동일 상품이 확인되지 않으면 비슷한 코디로 표기한다.",
+      items: [
+        { n: "A", name: "실버 스팽글 크롭 봄버", desc: "리브 커프와 앞 지퍼. 빛을 받을 때만 완성되는 이 룩의 서명.", tag: "Signature", hot: true },
+        { n: "B", name: "블랙 크루넥 이너", desc: "반짝임을 하나로 제한하는 검은 여백.", tag: "베이스" },
+        { n: "C", name: "블랙 플리츠 미니스커트", desc: "무대 움직임과 낮 거리의 단정함을 함께 노리는 하의.", tag: "실루엣" },
+        { n: "D", name: "니하이 삭스 · 플랫폼 로퍼", desc: "다리 라인을 끊지 않고 무대 비율을 만든다.", tag: "비율" }
+      ],
+      reality: [
+        { k: "Reality 01 · 추천", title: "낮에는 전부 블랙으로 눌러라",
+          text: "이너, 하의, 신발을 블랙으로 통일하면 실버 재킷 하나만 남아 낮 거리에서도 과하지 않다." },
+        { k: "Reality 02", title: "지퍼는 반만 올려라",
+          text: "지퍼를 끝까지 올리면 무대 의상처럼 읽힌다. 반쯤 열어 이너의 검은 여백을 보여주는 편이 데일리하다." },
+        { k: "Reality 03", title: "헤어는 하나로 묶어라",
+          text: "높은 포니테일은 무대의 긴장을 유지하면서도 낮에는 단정하게 읽힌다. 풀어헤친 머리보다 재킷과 덜 부딪힌다." }
+      ]
+    },
+    prompts: {
+      lead: "이 지면의 컷은 전부 문장에서 나왔다. <b>컷 카드에서 바로 복사하거나, 탭을 골라 복사하면 그대로 다시 찍을 수 있다.</b> 인물은 실제 아이돌을 닮지 않는 가상 모델로 고정하고, 코디·장면·카메라·금지 조건을 분리해 적는 것이 핵심이다.",
+      items: [
+        { key: "main", tab: "메인컷", title: "메인컷 — 훅", sub: "거울 앞 준비, 실물과 반사가 함께",
+          text: "Vertical 9:16 photorealistic Korean fashion magazine cover cut, idol stage-fashion mood.\n\nFictional adult Korean AI virtual model in her mid-20s, not resembling any real idol or celebrity. Long dark-brown hair in a sleek high ponytail, natural stage makeup, clean skin.\n\nOutfit: silver sequin cropped bomber jacket with ribbed cuffs and front zipper, plain black fitted crew-neck top, black pleated mini skirt, black knee-high socks, chunky black platform loafers, small silver hoop earrings.\n\nScene: backstage dressing room, large mirror with warm vanity bulbs. She stands before the mirror adjusting her jacket zipper; full outfit visible both directly in three-quarter view and in the mirror reflection, shoes fully visible.\n\nLeave clean negative space at top for cover headline.\nNo text, no logo, no watermark, no celebrity likeness, correct hands, no cropped shoes, no plastic skin." },
+        { key: "detail", tab: "지퍼 디테일", title: "지퍼 디테일 — 증거", sub: "스팽글 질감과 리브 커프 클로즈업",
+          text: "Vertical photorealistic fashion magazine detail cut, waist-up close crop.\n\nSame fictional AI virtual model, one hand pulling up the front zipper of her silver sequin cropped bomber jacket, sequin texture and ribbed cuff sharp, black crew-neck top and pleated skirt waistband visible, correct fingers.\n\nBlurred warm vanity lights behind, no readable signs.\nNo text, no logo, no watermark, no celebrity likeness, no plastic skin, no extra fingers." },
+        { key: "daylight", tab: "낮 거리컷", title: "낮 거리컷 — 판정", sub: "조명 없는 햇빛 아래 측면 전신",
+          text: "Vertical photorealistic fashion magazine photo, side-profile full body.\n\nSame fictional AI virtual model in the same silver sequin cropped bomber jacket, black top, black pleated mini skirt, black knee-high socks and chunky black platform loafers, walking along a bright Seoul daytime street past plain storefronts, natural sunlight, both loafers fully visible.\n\nNo readable signs, editorial street-snap mood, realistic sequin texture.\nNo text, no logo, no watermark, no celebrity likeness, correct hands, no cropped shoes, no plastic skin." },
+        { key: "hero", tab: "히어로컷", title: "히어로컷 — 저장용 완성본", sub: "무대 계단을 내려오는 로우앵글 전신",
+          text: "Vertical photorealistic fashion magazine hero cut, low-angle full body.\n\nSame fictional AI virtual model descending wide dark stage stairs toward camera under cool stage spotlights, silver sequin jacket sparkling, black pleated skirt moving, black knee-high socks, chunky black platform loafers fully visible with floor margin.\n\nDramatic but editorial stage mood, sharp focus, realistic fabric texture.\nNo text, no logo, no watermark, no celebrity likeness, correct hands, no cropped shoes, no plastic skin." },
+        { key: "video", tab: "영상 프롬프트", title: "영상 프롬프트 — 12~15초 릴스", sub: "거울 변신 선행, 낮 거리 판정으로 끝낸다",
+          text: "Vertical 9:16 fashion reel, 12 to 15 seconds, backstage dressing room to stage stairs to daytime street, no readable signs.\n\nSame fictional AI virtual model, silver sequin cropped bomber jacket, black top, black pleated mini skirt, black knee-high socks, chunky black platform loafers, high ponytail.\n\nShot plan:\n0-2s: mirror close-up, she pulls the jacket zipper up, vanity bulbs glow.\n2-5s: camera pulls back, full outfit in the mirror reflection.\n5-9s: low-angle shot, she descends dark stage stairs under cool spotlights, sequins sparkling.\n9-12s: hard cut to bright daytime street, side tracking shot in sunlight.\n12-15s: waist-up close-up, she says in Korean: “낮에도, 입을 수 있어?”\n\nStyle: editorial stage-fashion mood, realistic sequin texture, sharp focus.\nNo text, no logo, no watermark, no celebrity likeness, correct hands, no plastic skin." }
+      ],
+      formula: [
+        { k: "01 · Subject",  text: "가상 모델의 인상과 헤어를 고정한다. 실존 아이돌 닮음은 처음부터 금지." },
+        { k: "02 · Outfit",   text: "스팽글, 리브 커프, 지퍼처럼 빛에 반응하는 요소를 적는다." },
+        { k: "03 · Scene",    text: "대기실, 무대, 낮 거리 — 빛의 종류를 장면마다 분리해 적는다." },
+        { k: "04 · Camera",   text: "거울 컷은 실물과 반사가 함께, 전신은 로퍼 여백까지." },
+        { k: "05 · Negative", text: "텍스트·로고·손가락 오류·플라스틱 피부를 나열." }
+      ]
+    },
+    reel: {
+      lead: "영상은 아직 찍지 않는다. <b>구조가 검증된 뒤에 생성한다.</b> 첫 2초에 거울 앞 변신이 읽히지 않으면 조명 비교의 재미가 성립하지 않는다.",
+      shots: [
+        { time: "0–2초",   tag: "Mirror",    hot: true, text: "거울 클로즈업, 지퍼를 올리는 손과 전구 빛.", line: "“무대 5분 전”" },
+        { time: "2–5초",   tag: "Pull back", text: "카메라가 물러나 거울 속 전신 공개." },
+        { time: "5–9초",   tag: "Stage",     text: "스포트라이트 아래 계단 하강, 스팽글이 증폭된다." },
+        { time: "9–12초",  tag: "Daylight",  text: "낮 거리로 하드 컷, 같은 재킷의 다른 얼굴." },
+        { time: "12–15초", tag: "Vote",      hot: true, text: "상반신 클로즈업, 질문으로 끝낸다.", line: "“낮에도, 입을 수 있어?”" }
+      ]
+    },
+    vote: {
+      lead: "이 은색 재킷은 무대 전용인가, 낮 거리도 가능한가. <b>한쪽을 눌러 판정을 내려 보자.</b>",
+      options: [
+        { side: "stage", img: "assets/issue03-hero.svg", alt: "무대 계단 히어로컷", pos: "50% 30%",
+          team: "Team Stage · 조명 아래", label: "무대파" },
+        { side: "street", img: "assets/issue03-daylight.svg", alt: "낮 거리 측면 전신", pos: "50% 30%",
+          team: "Team Street · 햇빛 아래", label: "거리파" }
+      ],
+      resultDefault: "편집부의 판정은 거리파. 당신의 판정은?",
+      verdicts: {
+        stage: "당신의 판정은 <em>무대파</em>. 맞는 말이다 — 스포트라이트가 반짝임을 증폭할 때 이 재킷은 가장 완성돼 보인다. 다만 이너와 하의를 전부 블랙으로 누르면 낮에도 자리가 생긴다는 게 편집부의 반론.",
+        street: "당신의 판정은 <em>거리파</em>. 편집부와 같은 판정이다 — 반짝임의 자리를 재킷 하나로 제한하면, 낮 거리에서도 과하지 않게 읽힌다."
+      }
+    },
+    next: {
+      title: "다음 호 예고",
+      lead: "포맷은 검증 순서대로 싣는다. 추천순이다.",
+      items: [
+        { b: "실패 교정: 트렌치 벨트", span: "묶는 위치 하나로 출근룩이 달라지는지 검증" },
+        { b: "예산 3단계 재현",        span: "하이엔드, 현실, 가성비 버전 중 고르게 만들기" },
+        { b: "7초 상황극",             span: "가상 모델에게 성격과 말투를 붙이기" },
+        { b: "코디 해부",              span: "소재와 실루엣을 짧게 설명해 강의로 연결하기" }
+      ]
+    },
+    sources: [
+      { h: "영감 출처", text: "아이돌 무대 패션의 실버 재킷 무드를 참고해 코디 구조를 재해석한 콘텐츠다. 실제 인물 본인이 아니고 얼굴을 복제하지 않았다. 동일 상품이 확인되지 않은 경우 “비슷한 코디”로 표기한다." },
+      { h: "AI 고지",   text: "RE:LOOK의 모든 인물 이미지는 AI로 생성된 가상인물입니다. SNS 게시 시 AI 생성 라벨과 캡션 고지를 함께 적용합니다." },
+      { h: "가격 표기", text: "실버 재킷과 스커트의 가격은 확인되지 않아 이 호에는 가격 숫자를 싣지 않았다. 게시 전 공식몰에서 가격과 판매 여부를 재확인한다." }
+    ]
+  },
+
   {
     id: "issue-02", no: "02", label: "No.02",
-    switchMeta: "Latest · 시대 반전",
+    switchMeta: "Archive · 시대 반전",
     switchTitle: "1932년 양장, 2026년에도 입을 수 있을까?",
     docTitle: "RE:LOOK — ISSUE No.02 · 1932년 양장, 2026년에도 입을 수 있을까?",
     layout: "A",
