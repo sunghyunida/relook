@@ -16,7 +16,7 @@
      [고정 층] 브랜드 · 색상 · 타이포 · 고지 원칙 · 복사 동작 ·
                모바일 가독성 — 아래 :root 와 기본 컴포넌트 스타일.
                호가 늘어도 이 층은 건드리지 않는다.
-     [변경 층] 레이아웃 변형(.layout-a/b/c) · 섹션 순서(데이터의
+     [변경 층] 레이아웃 변형(.layout-a/b/c/d) · 섹션 순서(데이터의
                sections 배열) — 여기서 바꾸면 전 호에 한 번에 적용.
      [데이터 층] 호별 제목 · 이미지 · 컷 · 프롬프트 · 투표 · 출처 —
                하단 스크립트의 ISSUES 배열. 새 호는 데이터 한
@@ -388,6 +388,7 @@
        A editorial-stagger : 표지 글 왼쪽 · 컷 우하향 스태거 (기본형)
        B mirror-archive    : 표지 사진 왼쪽 · 컷 좌하향 미러 스태거
        C cover-center      : 표지 중앙 정렬 · 컷 4열 균일 그리드
+       D visual-spread     : 표지 사진 오른쪽 · 컷 비대칭 화보 스태거
      섹션 순서는 CSS가 아니라 데이터의 sections 배열이 정한다.
      ============================================================ */
   @media(min-width:900px){
@@ -401,6 +402,13 @@
     article.layout-b .anatomy{grid-template-columns:.95fr 1.05fr}
     article.layout-b .anatomy .bars{order:2}
 
+    article.layout-d .cover{grid-template-columns:.92fr 1.08fr}
+    article.layout-d .cover-photo{order:2}
+    article.layout-d .cut:nth-child(1){grid-column:1/8}
+    article.layout-d .cut:nth-child(2){grid-column:8/13;margin-top:56px}
+    article.layout-d .cut:nth-child(3){grid-column:2/7}
+    article.layout-d .cut:nth-child(4){grid-column:7/13;margin-top:40px}
+    article.layout-d .anatomy .bars{order:2}
     article.layout-c .cover{grid-template-columns:1fr;text-align:center;justify-items:center}
     article.layout-c .deck{margin-left:auto;margin-right:auto}
     article.layout-c .verdict{text-align:left}
@@ -576,7 +584,8 @@ var VIDEO_FLOWS = [
 var LAYOUTS = {
   A: { name: "editorial-stagger", desc: "표지 글 왼쪽 · 컷 우하향 스태거" },
   B: { name: "mirror-archive",    desc: "표지 사진 왼쪽 · 컷 미러 스태거 · 해부 좌우 반전" },
-  C: { name: "cover-center",      desc: "표지 중앙 정렬 · 컷 4열 균일 그리드" }
+  C: { name: "cover-center",      desc: "표지 중앙 정렬 · 컷 4열 균일 그리드" },
+  D: { name: "visual-spread",     desc: "표지 사진 오른쪽 · 컷 비대칭 화보 스태거" }
 };
 
 /* ================================================================
@@ -585,10 +594,306 @@ var LAYOUTS = {
    바꾸려면 이 배열만 고치면 되고, 목차·섹션 번호는 자동 재계산.
    ================================================================ */
 var ISSUES = [
+  {
+    id: "issue-06", no: "06", label: "No.06",
+    switchMeta: "Latest · 믹스매치 판정",
+    switchTitle: "후디에 힐, 이 조합은 실수일까 계산일까",
+    category: "셀럽·일상", subcategory: "오프듀티", tags: ["셀럽", "오프듀티", "후디", "힐", "새틴 스커트"],
+    docTitle: "RE:LOOK — ISSUE No.06 · 후디에 힐, 이 조합은 실수일까 계산일까",
+    layout: "A",
+    sections: ["cover", "vote", "cuts", "anatomy", "prompts", "reel", "next", "sources"],
+    plan: {
+      material: "셀럽 오프듀티 일상 무드 (차콜 후디·블랙 새틴 미디 스커트·포인티드 힐)",
+      angle: "믹스매치 판정", question: "후디에 힐, 어울린다고 할 수 있을까?",
+      composition: { main: "cafe-seated", detail: "shoes-first", street: "side-tracking", hero: "low-angle-step" },
+      videoFlow: "skit",
+      revenue: "가격 미확인 — 확인 후 비슷한 코디 연결 검토",
+      disclosure: "AI 가상인물 고지 · 실제 셀럽 닮음 금지 · 가격 미확인 명시",
+      qc: "메인컷 한쪽 힐이 하단에서 잘리고 스커트가 미디보다 길게 읽힌다. 힐 디테일컷은 의도보다 상체가 많이 들어왔고 왼쪽 상단 요소가 어색하다. 히어로컷 앞쪽 힐 굽이 본체와 분리돼 보인다."
+    },
+    cover: {
+      tag: "ISSUE No.06 · COVER STORY · 믹스매치 판정 포맷",
+      headline: "후디에 힐,<br />이 조합은 <span class=\"yr\">실수</span>일까<br />계산일까",
+      sub: "셀럽 오프듀티 무드, AI 룩북으로 다시 읽다",
+      deck: "편한 후디와 불편한 힐은 원래 다른 날의 옷이다. 그런데 <b>새틴 스커트 하나가 중간에서 번역</b>을 맡으면, 후디의 무심함과 힐의 긴장이 한 문장이 된다. 문제는 그 번역이 끝까지 성립하느냐다.",
+      verdict: "후디와 힐은 직접 만나면 싸운다. 새틴 스커트가 통역할 때만 한 룩이 된다.",
+      lines: [
+        { goto: "vote", label: "먼저 판정부터", desc: "실수파 vs 계산파 — 읽고 나면 판정이 바뀔까" },
+        { goto: "cuts", label: "컷 네 장, 역할 네 개", desc: "카페 착석 · 힐 증거 · 거리 측면 · 계단 히어로" },
+        { goto: "anatomy", label: "믹스매치 해부", desc: "후디, 새틴, 힐 — 소재 세 개의 온도 차" },
+        { goto: "prompts", label: "그대로 복사하는 프롬프트", desc: "컷별 프롬프트 공개 · 영상 프롬프트 포함" }
+      ],
+      photo: {
+        img: "assets/issue06-main.svg",
+        alt: "카페 테라스에 앉아 차콜 후디와 블랙 새틴 스커트, 포인티드 힐을 신은 AI 가상 모델",
+        stampA: "RE:LOOK · COVER CUT 01",
+        stampB: "후디에 힐, 실수일까 계산일까",
+        caption: "<b>메인컷.</b> 앉은 자세에서 후디 소매와 새틴 스커트, 힐이 한 프레임에 들어온다. 다만 아래쪽 힐이 하단에서 잘려 힐의 증거는 디테일컷이 맡는다."
+      }
+    },
+    cuts: {
+      lead: "컷마다 일이 정해져 있다. <b>예쁜 사진 네 장이 아니라, 질문 하나를 끝까지 끌고 가는 네 장</b>이다.",
+      pull: "“후디와 힐은 왜 같이 있으면<br /><em>계산된 무심함</em>으로 읽힐까?”",
+      qc: "메인컷은 한쪽 힐이 잘리고 스커트가 미디보다 길게 읽힌다. 힐 디테일컷은 무릎 아래보다 상체가 많이 포함됐고 왼쪽 상단 요소가 어색하다. 히어로컷은 앞쪽 힐 굽이 본체와 분리돼 보여 힐 구조 확인은 디테일·거리 컷에서 해야 한다.",
+      items: [
+        { img: "assets/issue06-main.svg", alt: "카페 테라스에 앉은 후디와 새틴 스커트 착석 메인컷",
+          role: "Hook · 메인컷", title: "앉으면 보인다", promptKey: "main",
+          text: "착석 구도에서 후디의 무심함과 힐의 긴장이 동시에 읽힌다. 이 호의 질문이 한 장에 담긴다." },
+        { img: "assets/issue06-heels.svg", alt: "새틴 스커트 자락 아래 포인티드 힐 클로즈업",
+          role: "Evidence · 힐 디테일컷", title: "힐이 증거다", promptKey: "heels",
+          text: "새틴 자락이 흔들리는 아래에서 포인티드 힐이 선명하다. 불편함을 감수했다는 증거가 이 룩의 긴장을 만든다." },
+        { img: "assets/issue06-street.svg", alt: "거리를 걷는 후디와 새틴 스커트 측면 전신",
+          role: "Reveal · 거리컷", title: "걸으면 성립한다", promptKey: "street",
+          text: "측면 전신에서 후디, 스커트, 힐의 비율이 한 번에 읽힌다. 정지 화면보다 움직임에서 설득력이 생긴다." },
+        { img: "assets/issue06-hero.svg", alt: "건물 입구 계단을 내려오는 후디와 새틴 스커트 전신 히어로컷",
+          role: "Save · 히어로컷", title: "계단을 내려오는 순간", promptKey: "hero",
+          text: "후디와 새틴의 대비가 가장 크게 읽히는 저장용 완성본. 메인컷 착석 구도와 확실히 분리했다." }
+      ]
+    },
+    anatomy: {
+      title: "믹스매치 해부", en: "Mix-match anatomy",
+      lead: "이 조합의 핵심은 아이템이 아니라 <b>소재의 온도 차</b>다. 후디는 가장 일상적이고, 힐은 가장 연출적이다. 새틴 스커트가 그 사이에서 양쪽 언어를 모두 쓴다.",
+      bars: [
+        { item: "차콜 후디", desc: "무심함의 담당. 소매가 손목을 덮을수록 일상성이 강해진다",
+          value: "무심", valueClass: "word", width: 58 },
+        { item: "블랙 새틴 미디 스커트", desc: "통역 담당. 광택은 힐 쪽, 실루엣은 일상 쪽이다",
+          value: "통역", valueClass: "word", width: 86, rose: true },
+        { item: "포인티드 힐", desc: "긴장의 담당. 불편함을 감수한 만큼 룩이 연출로 읽힌다",
+          value: "긴장", valueClass: "word", width: 78 }
+      ],
+      ratio: { big: "3 소재",
+        text: "편집부의 판정은 소재 세 개의 온도 차가 전부다. 막대는 실측이 아니라 사진에서 읽히는 인상의 상대 강도다." },
+      note: "후디와 스커트, 힐의 가격은 확인되지 않아 이 호에는 가격 숫자를 싣지 않았다. 게시 전 공식몰에서 가격과 판매 여부를 재확인하고, 동일 상품이 확인되지 않으면 비슷한 코디로 표기한다.",
+      items: [
+        { n: "A", name: "차콜 오버사이즈 후디", desc: "후드를 내리고 소매가 손목을 덮는 기장. 무심함의 출발점이다.", tag: "Signature", hot: true },
+        { n: "B", name: "블랙 새틴 미디 스커트", desc: "광택과 흐름으로 후디와 힐 사이를 번역한다.", tag: "통역" },
+        { n: "C", name: "블랙 포인티드 힐", desc: "스커트 자락 아래에서 긴장을 완성한다.", tag: "긴장" },
+        { n: "D", name: "작은 숄더백 · 실버 후프", desc: "색을 블랙과 실버로 묶어 조합이 산만해지지 않게 정리한다.", tag: "정리" }
+      ],
+      reality: [
+        { k: "Reality 01 · 추천", title: "스커트는 새틴으로",
+          text: "후디와 힐을 직접 붙이지 말고 광택 있는 스커트를 사이에 둔다. 통역이 없으면 조합이 아니라 충돌이 된다." },
+        { k: "Reality 02", title: "후디는 무채색으로",
+          text: "후디에 색이 들어가면 힐과 경쟁한다. 차콜, 그레이, 블랙처럼 온도를 낮춘 색이 안전하다." },
+        { k: "Reality 03", title: "가방은 작게",
+          text: "큰 가방은 후디의 일상성을 과하게 키운다. 작은 숄더백이 연출 쪽 무게를 지켜준다." }
+      ]
+    },
+    prompts: {
+      lead: "이 지면의 컷은 전부 문장에서 나왔다. <b>컷 카드에서 바로 복사하거나, 탭을 골라 복사하면 그대로 다시 찍을 수 있다.</b> 인물은 실제 셀럽을 닮지 않는 가상 모델로 고정하고, 코디·장면·카메라·금지 조건을 분리해 적는 것이 핵심이다.",
+      items: [
+        { key: "main", tab: "메인컷", title: "메인컷 — 훅", sub: "카페 테라스 착석, 후디와 힐이 한 프레임에",
+          text: "Vertical 9:16 photorealistic Korean fashion magazine cover cut, celebrity off-duty mood.\n\nFictional adult Korean AI virtual model in her mid-20s, not resembling any real celebrity. Dark hair in a low bun, natural makeup, clean skin, silver hoop earrings.\n\nOutfit: oversized charcoal grey hoodie with hood down and sleeves covering wrists, black satin midi skirt, black pointed stiletto heels, small black shoulder bag.\n\nScene: cafe terrace chair, seated sideways with legs crossed so skirt and both heels are fully visible, holding a plain coffee cup, calm expression looking at camera, negative space at top for cover headline.\n\nNo text, no logo, no watermark, no celebrity likeness, correct hands, no cropped heels, no plastic skin." },
+        { key: "heels", tab: "힐 디테일", title: "힐 디테일 — 증거", sub: "새틴 자락 아래 포인티드 힐",
+          text: "Vertical photorealistic fashion magazine detail cut, crop from knees down only, no upper body in frame.\n\nBlack satin midi skirt hem swaying above black pointed stiletto heels on pavement, one heel mid-step, charcoal hoodie hem at the top edge of the frame, sharp focus on the heels.\n\nSoft daylight, blurred street background, no readable signs.\nNo text, no logo, no watermark, no celebrity likeness, no deformed heels, no extra legs." },
+        { key: "street", tab: "거리컷", title: "거리컷 — 측면 전신", sub: "걸을 때 성립하는 비율",
+          text: "Vertical photorealistic fashion magazine photo, full body side-profile tracking shot.\n\nSame fictional AI virtual model walking along a Seoul side street, oversized charcoal hoodie, black satin midi skirt moving, black pointed heels fully visible with floor margin, small black shoulder bag, low bun, silver hoop earrings.\n\nBlurred storefronts with no readable signs, soft daylight.\nNo text, no logo, no watermark, no celebrity likeness, correct hands, no cropped heels, no plastic skin." },
+        { key: "hero", tab: "히어로컷", title: "히어로컷 — 저장용 완성본", sub: "계단을 내려오는 전신",
+          text: "Vertical photorealistic fashion magazine hero cut, full body, low angle.\n\nSame fictional AI virtual model stepping down from a building entrance step toward camera, oversized charcoal hoodie, black satin midi skirt, one black pointed heel forward and both heels fully visible with intact stiletto structure, small shoulder bag.\n\nEditorial off-duty mood, soft daylight, realistic fabric texture.\nNo text, no logo, no watermark, no celebrity likeness, correct hands, no cropped or deformed heels, no plastic skin." },
+        { key: "video", tab: "영상 프롬프트", title: "영상 프롬프트 — 12~15초 릴스", sub: "대사 선행, 상황극으로 끝낸다",
+          text: "Vertical 9:16 fashion reel, 12 to 15 seconds, cafe terrace and side street, no readable signs.\n\nSame fictional AI virtual model, oversized charcoal hoodie, black satin midi skirt, black pointed heels, small shoulder bag, low bun.\n\nShot plan:\n0-2s: waist-up close-up at cafe table, she looks at camera and says in Korean: “후디에 힐, 이상해?”\n2-5s: camera tilts down from hoodie to satin skirt to pointed heels.\n5-9s: side tracking shot walking along the street, skirt moving.\n9-12s: low-angle shot stepping down entrance steps toward camera.\n12-15s: close-up, dry smile, she says in Korean: “계산이야.”\n\nStyle: editorial off-duty mood, soft daylight, realistic fabric texture.\nNo text, no logo, no watermark, no celebrity likeness, correct hands, no plastic skin." }
+      ],
+      formula: [
+        { k: "01 · Subject",  text: "가상 모델의 인상과 헤어를 고정한다. 실제 셀럽 닮음은 처음부터 금지." },
+        { k: "02 · Outfit",   text: "후디·새틴·힐처럼 온도 차가 나는 소재를 각각 명시한다." },
+        { k: "03 · Scene",    text: "카페, 거리, 계단처럼 장면이 바뀌어도 코디 구조는 같은 것으로." },
+        { k: "04 · Camera",   text: "착석은 힐까지, 디테일은 무릎 아래만, 히어로는 로우앵글 전신." },
+        { k: "05 · Negative", text: "텍스트·로고·닮음·힐 변형·손가락 오류·플라스틱 피부를 나열." }
+      ]
+    },
+    reel: {
+      lead: "영상은 아직 찍지 않는다. <b>구조가 검증된 뒤에 생성한다.</b> 첫 2초에 대사로 질문을 던지지 않으면 믹스매치의 재미가 성립하지 않는다.",
+      shots: [
+        { time: "0–2초",   tag: "Line",      hot: true, text: "카페 클로즈업, 카메라를 보고 먼저 묻는다.", line: "“후디에 힐, 이상해?”" },
+        { time: "2–5초",   tag: "Tilt down", text: "후디에서 새틴 스커트, 힐까지 카메라가 내려간다." },
+        { time: "5–9초",   tag: "Tracking",  text: "거리 측면 트래킹, 스커트 자락이 움직인다." },
+        { time: "9–12초",  tag: "Hero",      text: "계단을 내려오는 로우앵글 전신." },
+        { time: "12–15초", tag: "Verdict",   hot: true, text: "클로즈업, 건조한 한마디로 판정을 던진다.", line: "“계산이야.”" }
+      ]
+    },
+    vote: {
+      lead: "후디에 힐은 실수인가, 계산인가. <b>읽기 전에 먼저 판정을 내려 보자.</b>",
+      options: [
+        { side: "calc", img: "assets/issue06-street.svg", alt: "거리 측면 전신", pos: "50% 30%",
+          team: "Team Calc · 새틴이 통역한다", label: "계산파" },
+        { side: "mistake", img: "assets/issue06-main.svg", alt: "카페 착석 메인컷", pos: "50% 30%",
+          team: "Team Mistake · 다른 날의 옷", label: "실수파" }
+      ],
+      resultDefault: "편집부의 판정은 계산파. 당신의 판정은?",
+      verdicts: {
+        calc: "당신의 판정은 <em>계산파</em>. 편집부와 같은 판정이다 — 새틴 스커트가 후디의 무심함과 힐의 긴장 사이를 번역할 때, 이 조합은 실수가 아니라 계산으로 읽힌다.",
+        mistake: "당신의 판정은 <em>실수파</em>. 맞는 말이다 — 후디와 힐은 원래 다른 날의 옷이다. 다만 그 충돌을 새틴 스커트 하나로 정리해 내는 게 이 룩의 기술이라는 게 편집부의 반론."
+      }
+    },
+    next: {
+      title: "다음 호 예고",
+      lead: "포맷은 검증 순서대로 싣는다. 추천순이다.",
+      items: [
+        { b: "예산 3단계 재현",        span: "하이엔드, 현실, 가성비 버전 중 고르게 만들기" },
+        { b: "AI 실패와 교정 과정",    span: "망한 컷을 보여주고 고치는 과정 자체를 재미로" },
+        { b: "무대 의상의 낮 버전",    span: "무대 룩을 일상 소재로 번역하기" },
+        { b: "공항룩 소품 해부 2탄",   span: "선글라스와 모자 중 무엇이 먼저 보이는가" }
+      ]
+    },
+    sources: [
+      { h: "영감 출처", text: "셀럽 오프듀티 일상 패션의 후디·새틴 스커트·힐 조합 무드를 참고해 코디 구조를 재해석한 콘텐츠다. 실제 셀럽 본인이 아니고 얼굴을 복제하지 않았다. 같은 옷이 아니라 같은 분위기를 재현하는 것이 원칙이다." },
+      { h: "AI 고지",   text: "RE:LOOK의 모든 인물 이미지는 AI로 생성된 가상인물입니다. SNS 게시 시 AI 생성 라벨과 캡션 고지를 함께 적용합니다." },
+      { h: "가격 표기", text: "후디와 스커트, 힐의 가격은 확인되지 않아 이 호에는 가격 숫자를 싣지 않았다. 게시 전 공식몰에서 가격과 판매 여부를 재확인한다." }
+    ]
+  },
+
+  {
+    id: "issue-05", no: "05", label: "No.05",
+    switchMeta: "Archive · 코디 해부",
+    switchTitle: "공항에서 제일 먼저 보이는 건 얼굴이 아니라 가방이었다",
+    category: "공항패션", subcategory: "아이돌 공항", tags: ["공항", "토트백", "블레이저", "와이드 데님"],
+    docTitle: "RE:LOOK — ISSUE No.05 · 공항에서 제일 먼저 보이는 건 얼굴이 아니라 가방이었다",
+    layout: "D",
+    sections: ["cover", "cuts", "anatomy", "prompts", "reel", "vote", "next", "sources"],
+    plan: {
+      material: "아이돌 공항패션 무드 (네이비 블레이저·흰 티·와이드 데님·큰 크림 토트)",
+      angle: "코디 해부", question: "공항에서 제일 먼저 보이는 건 얼굴일까, 가방일까?",
+      composition: { main: "prop-first", detail: "waist-up-detail", lounge: "cafe-seated", hero: "front-walk" },
+      videoFlow: "anatomy",
+      revenue: "가격 미확인 — 확인 후 비슷한 코디 연결 검토",
+      disclosure: "AI 가상인물 고지 · 실제 아이돌 닮음 금지 · 가격 미확인 명시",
+      qc: "메인컷 토트백이 손과 분리돼 떠 보이고 스니커즈가 가려진다. 디테일컷 손잡이 연결 구조가 어색하다. 라운지컷 스니커즈 끝이 잘리고, 히어로컷 오른팔이 가방 뒤로 숨는다."
+    },
+    cover: {
+      tag: "ISSUE No.05 · COVER STORY · 코디 해부 포맷",
+      headline: "공항에서 제일 먼저<br />보이는 건 얼굴이 아니라<br /><span class=\"yr\">가방</span>이었다",
+      sub: "아이돌 공항패션 무드, AI 룩북으로 다시 읽다",
+      deck: "공항 사진에서 시선이 먼저 닿는 곳은 얼굴이 아니다. <b>몸보다 큰 토트백</b>이 프레임의 무게중심을 먼저 잡고, 블레이저와 데님은 그 뒤에서 조용히 비율을 정리한다. 이 호는 그 순서를 해부한다.",
+      verdict: "공항룩의 주인공은 얼굴이 아니라 가방의 크기다. 나머지는 그 크기를 받치는 구조다.",
+      lines: [
+        { goto: "cuts", label: "컷 네 장, 역할 네 개", desc: "가방 전경 · 손 디테일 · 라운지 착석 · 정면 히어로" },
+        { goto: "anatomy", label: "소품 해부", desc: "토트, 블레이저, 데님 — 무엇이 먼저 읽히는가" },
+        { goto: "prompts", label: "그대로 복사하는 프롬프트", desc: "컷별 프롬프트 공개 · 영상 프롬프트 포함" },
+        { goto: "vote", label: "가방파 vs 얼굴파", desc: "공항 사진에서 먼저 보이는 건 어느 쪽인가" }
+      ],
+      photo: {
+        img: "assets/issue05-main.svg",
+        alt: "공항에서 큰 크림 토트백을 전경에 두고 걷는 네이비 블레이저 차림의 AI 가상 모델",
+        stampA: "RE:LOOK · COVER CUT 01",
+        stampB: "먼저 보이는 건 가방이었다",
+        caption: "<b>메인컷.</b> 토트백이 전경을 차지해 시선이 가방에서 얼굴로 이동한다. 다만 가방이 손과 분리돼 떠 보이고 스니커즈는 가려져, 신발 확인은 히어로컷이 맡는다."
+      }
+    },
+    cuts: {
+      lead: "컷마다 일이 정해져 있다. <b>예쁜 사진 네 장이 아니라, 질문 하나를 끝까지 끌고 가는 네 장</b>이다.",
+      pull: "“공항 사진에서 시선은<br />왜 <em>가방부터</em> 읽을까?”",
+      qc: "메인컷은 토트백이 손과 분리돼 떠 보이고 스니커즈가 보이지 않는다. 디테일컷은 의도보다 넓게 얼굴까지 들어왔고 손잡이 연결 구조가 어색하다. 라운지컷은 스니커즈 끝이 잘리고, 히어로컷은 오른팔이 가방 뒤에 숨는다.",
+      items: [
+        { img: "assets/issue05-main.svg", alt: "큰 크림 토트백이 전경을 차지한 공항 메인컷",
+          role: "Hook · 메인컷", title: "가방이 먼저다", promptKey: "main",
+          text: "소품 선행 구도. 가방이 프레임을 먼저 잡고 얼굴은 그 뒤에서 읽힌다. 이 호의 질문 자체가 구도다." },
+        { img: "assets/issue05-bag.svg", alt: "토트백 손잡이를 잡은 양손과 블레이저 소매 클로즈업",
+          role: "Evidence · 손 디테일컷", title: "손이 크기를 증명한다", promptKey: "bag",
+          text: "양손과 시계, 블레이저 소매가 가방 크기의 기준이 된다. 큰 가방이 과장이 아니라 구조라는 증거다." },
+        { img: "assets/issue05-lounge.svg", alt: "공항 창가 좌석에 앉아 창밖을 보는 옆모습",
+          role: "Reveal · 라운지컷", title: "앉으면 가방이 쉰다", promptKey: "lounge",
+          text: "옆자리에 놓인 토트와 창밖을 보는 옆모습. 걷지 않을 때도 가방이 룩의 중심에 남는다." },
+        { img: "assets/issue05-hero.svg", alt: "공항 홀을 정면으로 걷는 블레이저 전신 히어로컷",
+          role: "Save · 히어로컷", title: "전신이 완성본이다", promptKey: "hero",
+          text: "블레이저, 흰 티, 와이드 데님, 스니커즈까지 한 번에 읽히는 저장용 완성본. 메인컷 소품 전경과 구도를 분리했다." }
+      ]
+    },
+    anatomy: {
+      title: "소품 해부", en: "Prop anatomy",
+      lead: "이 룩에서 먼저 읽히는 순서는 <b>가방, 블레이저, 데님</b>이다. 큰 토트가 시선을 잡고, 네이비 블레이저가 상체 비율을 정리하고, 와이드 데님이 아래 무게를 받는다.",
+      bars: [
+        { item: "큰 크림 토트백", desc: "시선의 출발점. 몸보다 큰 면적이 프레임을 먼저 차지한다",
+          value: "먼저", valueClass: "word", width: 94, rose: true },
+        { item: "네이비 오버사이즈 블레이저", desc: "상체 비율 정리. 소매를 걷어 손목과 시계를 보여준다",
+          value: "정리", valueClass: "word", width: 76 },
+        { item: "연청 와이드 데님 · 스니커즈", desc: "아래 무게 담당. 넓은 실루엣이 가방 크기와 균형을 맞춘다",
+          value: "균형", valueClass: "word", width: 68 }
+      ],
+      ratio: { big: "1 : 3",
+        text: "편집부의 판정은 가방 하나가 나머지 셋의 인상을 결정한다는 것이다. 막대는 실측이 아니라 사진에서 읽히는 인상의 상대 강도다." },
+      note: "블레이저와 토트백의 가격은 확인되지 않아 이 호에는 가격 숫자를 싣지 않았다. 게시 전 공식몰에서 가격과 판매 여부를 재확인하고, 동일 상품이 확인되지 않으면 비슷한 코디로 표기한다.",
+      items: [
+        { n: "A", name: "큰 크림 캔버스 토트백", desc: "프레임의 무게중심. 크기가 이 룩의 서명이다.", tag: "Signature", hot: true },
+        { n: "B", name: "네이비 오버사이즈 블레이저", desc: "소매를 팔뚝까지 걷어 손목과 시계를 노출한다.", tag: "정리" },
+        { n: "C", name: "흰 티 · 연청 와이드 데님", desc: "가방 크기를 받치는 넓고 밝은 베이스.", tag: "베이스" },
+        { n: "D", name: "청키 화이트 스니커즈 · 은색 시계", desc: "공항의 이동성을 보여주는 작은 증거들.", tag: "증거" }
+      ],
+      reality: [
+        { k: "Reality 01 · 추천", title: "가방은 몸보다 크게",
+          text: "토트가 작아지면 이 룩의 질문 자체가 사라진다. 크기가 연출이므로 과감하게 키우는 편이 낫다." },
+        { k: "Reality 02", title: "블레이저 소매는 걷어라",
+          text: "소매를 걷어 손목과 시계를 보여주면 큰 가방 옆에서도 상체가 답답해 보이지 않는다." },
+        { k: "Reality 03", title: "데님은 넓게, 신발은 밝게",
+          text: "아래 실루엣이 좁으면 가방만 떠 보인다. 와이드 데님과 밝은 스니커즈가 무게를 나눠 받는다." }
+      ]
+    },
+    prompts: {
+      lead: "이 지면의 컷은 전부 문장에서 나왔다. <b>컷 카드에서 바로 복사하거나, 탭을 골라 복사하면 그대로 다시 찍을 수 있다.</b> 인물은 실제 아이돌을 닮지 않는 가상 모델로 고정하고, 코디·장면·카메라·금지 조건을 분리해 적는 것이 핵심이다.",
+      items: [
+        { key: "main", tab: "메인컷", title: "메인컷 — 훅", sub: "토트백 전경, 얼굴은 그 뒤에서",
+          text: "Vertical 9:16 photorealistic Korean fashion magazine cover cut, idol airport-fashion mood.\n\nFictional adult Korean AI virtual model in her mid-20s, not resembling any real idol. Long straight dark brown hair, natural makeup, clean skin.\n\nOutfit: oversized navy blazer with sleeves pushed to forearms, plain white crew-neck tee, light-wash wide-leg jeans, chunky white sneakers, very large cream canvas tote bag held by its handles in one hand, thin silver watch.\n\nScene: bright airport terminal, blurred travelers behind, no readable signs.\n\nComposition: prop-first, the huge cream tote fills the lower foreground in sharp focus and is clearly held by her hand, model full body behind it walking toward camera, face visible above the bag, sneakers visible, negative space at top for cover headline.\n\nNo text, no logo, no watermark, no idol likeness, correct hands, no floating bag, no plastic skin." },
+        { key: "bag", tab: "손 디테일", title: "손 디테일 — 증거", sub: "양손이 토트 손잡이를 잡는 클로즈업",
+          text: "Vertical photorealistic fashion magazine detail cut, crop from chest to hips, no face in frame.\n\nSame fictional AI virtual model, both hands gripping the handles of a very large cream canvas tote bag with handles clearly connected to the bag body, navy blazer cuffs pushed to forearms, thin silver watch, white tee and light-wash jeans waistband visible, correct fingers.\n\nBlurred airport background, no readable signs.\nNo text, no logo, no watermark, no idol likeness, no plastic skin, no extra fingers." },
+        { key: "lounge", tab: "라운지컷", title: "라운지컷 — 착석 공개", sub: "창가 좌석, 옆자리의 토트",
+          text: "Vertical photorealistic fashion magazine photo, waist-up three-quarter view.\n\nSame fictional AI virtual model seated in an airport lounge chair by a large window, large cream tote bag on the seat beside her, holding a plain takeaway coffee cup, navy blazer over white tee, looking out the window in profile, thin silver watch visible.\n\nSoft daylight, blurred terminal interior, no readable text.\nNo text, no logo, no watermark, no idol likeness, correct hands, no plastic skin." },
+        { key: "hero", tab: "히어로컷", title: "히어로컷 — 저장용 완성본", sub: "정면 워킹 전신, 스니커즈까지",
+          text: "Vertical photorealistic fashion magazine hero cut, full body, slight low angle.\n\nSame fictional AI virtual model walking straight toward camera through a bright airport hall, very large cream tote swinging at her side held by its handles, open navy blazer showing white tee, light-wash wide-leg jeans, chunky white sneakers fully visible with floor margin, both arms clearly connected and visible.\n\nEditorial airport mood, bright daylight, realistic fabric texture.\nNo text, no logo, no watermark, no idol likeness, correct hands, no cropped shoes, no plastic skin." },
+        { key: "video", tab: "영상 프롬프트", title: "영상 프롬프트 — 12~15초 릴스", sub: "소품 클로즈업 선행, 해부로 끝낸다",
+          text: "Vertical 9:16 fashion reel, 12 to 15 seconds, bright airport terminal, no readable signs.\n\nSame fictional AI virtual model, navy oversized blazer, white tee, light-wash wide-leg jeans, chunky white sneakers, very large cream tote bag, thin silver watch.\n\nShot plan:\n0-2s: extreme close-up of the cream tote filling the frame, hands gripping its handles.\n2-5s: camera pulls back, blazer and white tee revealed, sleeves pushed to forearms.\n5-9s: full body walking toward camera, tote swinging at her side, sneakers visible.\n9-12s: seated by lounge window in profile, tote on the seat beside her.\n12-15s: waist-up close-up, she says in Korean: “먼저 보인 건 가방이야.”\n\nStyle: editorial airport-fashion mood, bright daylight, realistic fabric texture.\nNo text, no logo, no watermark, no idol likeness, correct hands, no plastic skin." }
+      ],
+      formula: [
+        { k: "01 · Subject",  text: "가상 모델의 인상과 헤어를 고정한다. 실제 아이돌 닮음은 처음부터 금지." },
+        { k: "02 · Outfit",   text: "토트 크기처럼 룩을 결정하는 한 가지를 과장해 적는다." },
+        { k: "03 · Scene",    text: "터미널, 라운지처럼 장면이 바뀌어도 코디 구조는 같은 것으로." },
+        { k: "04 · Camera",   text: "소품 선행은 가방이 손에 잡힌 상태로, 히어로는 스니커즈 여백까지." },
+        { k: "05 · Negative", text: "텍스트·로고·닮음·떠 있는 가방·손가락 오류·플라스틱 피부를 나열." }
+      ]
+    },
+    reel: {
+      lead: "영상은 아직 찍지 않는다. <b>구조가 검증된 뒤에 생성한다.</b> 첫 2초에 가방이 프레임을 채우지 않으면 해부의 질문이 성립하지 않는다.",
+      shots: [
+        { time: "0–2초",   tag: "Prop",      hot: true, text: "크림 토트가 프레임을 가득 채운 클로즈업.", line: "“먼저 보인 건?”" },
+        { time: "2–5초",   tag: "Pull back", text: "카메라가 물러나며 블레이저와 흰 티가 드러난다." },
+        { time: "5–9초",   tag: "Walk",      text: "정면 워킹 전신, 토트가 옆에서 흔들린다." },
+        { time: "9–12초",  tag: "Lounge",    text: "창가 착석 옆모습, 토트는 옆자리에 놓인다." },
+        { time: "12–15초", tag: "Verdict",   hot: true, text: "얼굴 클로즈업, 짧은 한마디로 판정을 던진다.", line: "“먼저 보인 건 가방이야.”" }
+      ]
+    },
+    vote: {
+      lead: "공항 사진에서 먼저 보이는 건 가방인가, 얼굴인가. <b>한쪽을 눌러 판정을 내려 보자.</b>",
+      options: [
+        { side: "bag", img: "assets/issue05-main.svg", alt: "토트백 전경 메인컷", pos: "50% 55%",
+          team: "Team Bag · 크기가 먼저다", label: "가방파" },
+        { side: "face", img: "assets/issue05-hero.svg", alt: "정면 워킹 히어로컷", pos: "50% 25%",
+          team: "Team Face · 결국 얼굴이다", label: "얼굴파" }
+      ],
+      resultDefault: "편집부의 판정은 가방파. 당신의 판정은?",
+      verdicts: {
+        bag: "당신의 판정은 <em>가방파</em>. 편집부와 같은 판정이다 — 몸보다 큰 토트가 프레임의 무게중심을 먼저 잡고, 얼굴은 그 다음에 읽힌다.",
+        face: "당신의 판정은 <em>얼굴파</em>. 맞는 말이다 — 결국 사진에 남는 건 얼굴이다. 다만 그 얼굴까지 시선을 끌고 가는 건 가방의 크기라는 게 편집부의 반론."
+      }
+    },
+    next: {
+      title: "다음 호 예고",
+      lead: "포맷은 검증 순서대로 싣는다. 추천순이다.",
+      items: [
+        { b: "후디에 힐, 믹스매치 판정", span: "오프듀티 조합이 실수인지 계산인지" },
+        { b: "예산 3단계 재현",          span: "하이엔드, 현실, 가성비 버전 중 고르게 만들기" },
+        { b: "AI 실패와 교정 과정",      span: "망한 컷을 보여주고 고치는 과정 자체를 재미로" },
+        { b: "무대 의상의 낮 버전",      span: "무대 룩을 일상 소재로 번역하기" }
+      ]
+    },
+    sources: [
+      { h: "영감 출처", text: "아이돌 공항패션의 블레이저·데님·큰 토트백 조합 무드를 참고해 코디 구조를 재해석한 콘텐츠다. 실제 아이돌 본인이 아니고 얼굴을 복제하지 않았다. 같은 옷이 아니라 같은 분위기를 재현하는 것이 원칙이다." },
+      { h: "AI 고지",   text: "RE:LOOK의 모든 인물 이미지는 AI로 생성된 가상인물입니다. SNS 게시 시 AI 생성 라벨과 캡션 고지를 함께 적용합니다." },
+      { h: "가격 표기", text: "블레이저와 토트백의 가격은 확인되지 않아 이 호에는 가격 숫자를 싣지 않았다. 게시 전 공식몰에서 가격과 판매 여부를 재확인한다." }
+    ]
+  },
+
 
   {
     id: "issue-04", no: "04", label: "No.04",
-    switchMeta: "Latest · 실패 교정",
+    switchMeta: "Archive · 실패 교정",
     switchTitle: "트렌치 벨트, 묶는 위치가 룩을 바꾼다",
     category: "드라마·영화", subcategory: "오피스룩", tags: ["드라마", "오피스룩", "트렌치", "벨트"],
     docTitle: "RE:LOOK — ISSUE No.04 · 트렌치 벨트, 묶는 위치가 룩을 바꾼다",
