@@ -419,6 +419,19 @@
     article.layout-c .cut .ph{aspect-ratio:9/12.5}
   }
 
+  @media(max-width:899px){
+    .issue-toolbar{padding:6px 0}
+    .breadcrumb{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;font-size:12.5px;scrollbar-width:none}
+    .breadcrumb::-webkit-scrollbar{display:none}
+    .breadcrumb .back{padding:5px 9px;flex:0 0 auto}
+    nav.toc{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;white-space:nowrap;padding:2px 0 0;scrollbar-width:none}
+    nav.toc::-webkit-scrollbar{display:none}
+    nav.toc button{flex:0 0 auto;padding:6px 8px;font-size:12.5px;min-height:36px}
+    nav.toc button .tn{margin-right:4px}
+    .sticky-revenue{padding:9px 11px}
+    .sticky-revenue b{font-size:14px}
+    .sticky-revenue button{padding:6px 10px}
+  }
   @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .cut .ph img,.fill{transition:none}
