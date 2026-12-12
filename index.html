@@ -487,15 +487,15 @@
 
   <section class="revenue-strip" aria-label="RE:LOOK 수익 연결 영역">
     <div class="revenue-item" data-ad-slot="home-affiliate">
-      <span class="ad-label">Affiliate</span><b>비슷한 코디 찾기</b>
+      <span class="ad-label">Affiliate · 준비 중</span><b>비슷한 코디 찾기</b>
       <p>호별 룩과 연결되는 제휴 상품 영역. 동일 상품이 확인되지 않으면 비슷한 코디로만 표기합니다.</p>
     </div>
     <div class="revenue-item" data-ad-slot="home-digital-product">
-      <span class="ad-label">Digital Product</span><b>프롬프트 팩</b>
+      <span class="ad-label">Digital Product · 준비 중</span><b>프롬프트 팩</b>
       <p>컷 설계, 영상 프롬프트, QC 체크리스트를 묶은 디지털 상품 영역.</p>
     </div>
     <div class="revenue-item" data-ad-slot="home-newsletter">
-      <span class="ad-label">Lead</span><b>새 호 알림</b>
+      <span class="ad-label">Lead · 준비 중</span><b>새 호 알림</b>
       <p>검색과 SNS에서 온 독자를 다시 부르는 구독·알림 영역. 광고보다 먼저 쌓아야 하는 자산입니다.</p>
     </div>
   </section>
@@ -1943,7 +1943,7 @@ function applyRoute() {
   var issueMatch = hash.match(/^#\/issue\/(\d+)$/);
   if (issueMatch) {
     var issue = ISSUES.filter(function (item) { return item.no === issueMatch[1]; })[0];
-    if (issue) { showIssue(issue); window.scrollTo(0, 0); return; }
+    if (issue) { showIssue(issue); window.scrollTo({ top: 0, left: 0, behavior: "instant" }); return; }
   }
   var query = hash.indexOf("?") !== -1 ? hash.slice(hash.indexOf("?") + 1) : "";
   var params = new URLSearchParams(query);
@@ -1955,7 +1955,7 @@ function applyRoute() {
   archiveState.visible = 8;
   document.getElementById("archive-search").value = archiveState.query;
   showHome();
-  window.scrollTo(0, 0);
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
 }
 
 function renderToc() {
