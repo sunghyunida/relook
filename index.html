@@ -91,6 +91,48 @@
   .archive-more{display:block;margin:16px auto 0;border:1px solid var(--line);background:transparent;color:var(--ink);
     padding:10px 22px;font-weight:900}
   .archive-more:hover{background:var(--ink);color:var(--cream)}
+  /* ---------- 정보구조: 홈(아카이브 허브) / 호 상세(서브페이지) 분리 ---------- */
+  .masthead a{text-decoration:none}
+  .home-feature{display:grid;gap:24px;padding:34px 0 42px;border-bottom:3px double var(--line)}
+  @media(min-width:900px){.home-feature{grid-template-columns:1.05fr .95fr;gap:52px;align-items:start;padding:52px 0 64px}}
+  .home-feature .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--rose);font-weight:600}
+  .home-feature h2{font-family:var(--serif);font-weight:900;font-size:clamp(36px,7vw,68px);line-height:1.12;margin:14px 0 0}
+  .home-feature .deck{max-width:36em}
+  .home-feature .meta-line{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+  .home-feature .meta-line span{border:1px solid var(--hair);padding:6px 10px;font-size:12.5px;font-weight:700;color:var(--ink2)}
+  .read-link{display:inline-flex;align-items:center;min-height:48px;margin-top:24px;background:var(--ink);color:var(--cream);
+    text-decoration:none;font-weight:900;padding:10px 20px}
+  .read-link:hover{background:var(--rose)}
+  .home-feature figure{margin:0}
+  .home-feature .frame{aspect-ratio:9/12;overflow:hidden;background:var(--paper2)}
+  .home-feature .frame img{object-position:50% 18%}
+  .home-guide{padding:42px 0 8px;border-bottom:1px solid var(--line)}
+  .home-guide h2{font-family:var(--serif);font-size:clamp(24px,4vw,36px);margin:0 0 18px}
+  .guide-steps{display:grid;gap:0;border-top:1px solid var(--line)}
+  @media(min-width:900px){.guide-steps{grid-template-columns:repeat(3,1fr)}}
+  .guide-step{padding:18px 0;border-bottom:1px solid var(--hair)}
+  @media(min-width:900px){.guide-step{padding:20px 22px 22px 0;border-bottom:none;border-right:1px solid var(--hair)}
+    .guide-step:last-child{border-right:none;padding-right:0}}
+  .guide-step .no{font-family:var(--latin);font-weight:900;color:var(--rose)}
+  .guide-step b{display:block;font-family:var(--serif);font-size:19px;margin:6px 0}
+  .guide-step p{margin:0;color:var(--ink2);font-size:14.5px}
+  .issue-toolbar{position:sticky;top:0;z-index:20;background:rgba(245,240,232,.96);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);padding:10px 0}
+  .breadcrumb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;font-weight:700}
+  .breadcrumb a{color:var(--ink2);text-decoration:none}
+  .breadcrumb a:hover{color:var(--rose)}
+  .breadcrumb .back{color:var(--ink);border:1px solid var(--line);padding:7px 12px;margin-right:4px}
+  .breadcrumb .sep{color:var(--hair)}
+  .issue-nav{display:grid;gap:12px;padding:34px 0;border-top:3px double var(--line)}
+  @media(min-width:700px){.issue-nav{grid-template-columns:1fr 1fr}}
+  .issue-nav a{border:1px solid var(--hair);padding:16px;text-decoration:none;display:grid;gap:4px}
+  .issue-nav a:hover{border-color:var(--ink)}
+  .issue-nav small{font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--rose);font-weight:600}
+  .issue-nav b{font-family:var(--serif);font-size:18px;line-height:1.4}
+  .related{padding:42px 0 8px}
+  .related h2{font-family:var(--serif);font-size:clamp(24px,4vw,36px);margin:0}
+  .related p{color:var(--ink2);margin:8px 0 0}
+  .issue-card{text-decoration:none}
   nav.toc{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;
     border-bottom:1px solid var(--line);padding:6px 0}
   nav.toc button{background:none;border:none;font-size:13.5px;font-weight:700;
@@ -351,17 +393,21 @@
   </div>
 
   <header class="masthead">
-    <div class="en">RE<em>:</em>LOOK</div>
+    <div class="en"><a href="#/" aria-label="RE:LOOK 홈">RE<em>:</em>LOOK</a></div>
     <div class="ko">AI 룩북 프롬프트 매거진</div>
     <p class="sub">룩을 다시 보고, 무드를 재해석하고, 프롬프트로 다시 만든다 — 컷과 그 컷을 만든 문장을 한 지면에 싣습니다.</p>
   </header>
 
-  <!-- 아카이브 탐색 · 목차 · 본문은 전부 데이터(ISSUES)에서 렌더링된다.
-       호가 늘어나도 상단 메뉴를 늘리지 않고 대분류·소분류·각도·검색·더보기로 찾는다. -->
+</div>
+
+<!-- 홈 = 최신 호 + 아카이브 탐색 허브. 호 본문은 아래 서브페이지 뷰에서만 열린다. -->
+<div class="wrap" id="home-view">
+  <section class="home-feature" id="home-feature" aria-label="최신 호"></section>
+
   <section class="archive-explorer" id="archive-explorer" aria-label="RE:LOOK 아카이브 탐색">
     <div class="archive-head">
       <h2>아카이브</h2>
-      <p>대분류와 소분류, 각도로 좁혀 보고 필요한 호만 펼칩니다.</p>
+      <p>대분류와 소분류, 각도로 좁혀 필요한 호의 서브페이지로 들어갑니다.</p>
     </div>
     <div class="archive-tools">
       <input class="archive-search" id="archive-search" type="search" placeholder="제목, 소재, 태그 검색" aria-label="아카이브 검색" />
@@ -373,15 +419,37 @@
     <div class="filter-row" id="subcategory-filters" aria-label="소분류 필터"></div>
     <div class="filter-label">각도</div>
     <div class="filter-row" id="angle-filters" aria-label="각도 필터"></div>
-    <div class="archive-meta"><span id="archive-count"></span><span>최신 호부터 · 한 번에 8개씩</span></div>
-    <div class="issue-grid" id="issue-switch" role="listbox" aria-label="호 선택"></div>
+    <div class="archive-meta"><span id="archive-count"></span><span>한 번에 8개씩 · 카드 선택 시 서브페이지로 이동</span></div>
+    <div class="issue-grid" id="issue-switch" aria-label="호 목록"></div>
     <div class="archive-empty" id="archive-empty" hidden>조건에 맞는 호가 없습니다. 필터를 줄여 보세요.</div>
     <button class="archive-more" id="archive-more" type="button" hidden>더 보기</button>
   </section>
-  <nav class="toc" id="toc" aria-label="목차"></nav>
+
+  <section class="home-guide" aria-label="RE:LOOK 읽는 법">
+    <h2>RE:LOOK 읽는 법</h2>
+    <div class="guide-steps">
+      <div class="guide-step"><span class="no">01</span><b>룩을 먼저 본다</b><p>공항, 드라마, 무대처럼 사람들이 이미 궁금해하는 장면에서 출발합니다.</p></div>
+      <div class="guide-step"><span class="no">02</span><b>왜 먹히는지 해부한다</b><p>가격, 시대, 조명, 실루엣 중 하나의 각도로 룩의 작동 방식을 읽습니다.</p></div>
+      <div class="guide-step"><span class="no">03</span><b>프롬프트로 다시 만든다</b><p>컷별 프롬프트와 영상 설계까지 공개해 독자가 직접 재현할 수 있게 합니다.</p></div>
+    </div>
+  </section>
 </div>
 
-<main id="issues"></main>
+<!-- 호 상세 = 서브페이지. 홈의 필터와 본문이 한 화면에서 섞이지 않는다. -->
+<div id="issue-view" hidden>
+  <div class="issue-toolbar">
+    <div class="wrap">
+      <div class="breadcrumb" id="issue-breadcrumb"></div>
+      <nav class="toc" id="toc" aria-label="호 목차"></nav>
+    </div>
+  </div>
+  <main id="issues"></main>
+  <div class="wrap">
+    <section class="related" id="related-issues" aria-label="관련 호"></section>
+    <nav class="issue-nav" id="issue-nav" aria-label="이전 다음 호"></nav>
+  </div>
+</div>
+
 <noscript><div class="wrap"><p style="padding:32px 0">RE:LOOK 지면은 자바스크립트로 호별 데이터를 조립해 보여줍니다. 브라우저에서 자바스크립트를 켜 주세요.</p></div></noscript>
 
 <div class="wrap">
@@ -1359,14 +1427,126 @@ function renderSwitch() {
   more.textContent = "더 보기 (" + visible.length + " / " + list.length + ")";
   document.getElementById("issue-switch").innerHTML = visible.map(function (issue) {
     var tax = archiveTaxonomy(issue);
-    return '<button type="button" class="issue-card" role="option" aria-selected="' +
-      (issue === activeIssue ? "true" : "false") + '" data-issue-target="' + issue.id + '">' +
+    return '<a class="issue-card" href="' + issueHref(issue) + '" aria-label="ISSUE ' + issue.label + ' 열기">' +
       '<span class="thumb"><img src="' + issue.cover.photo.img + '" alt="" loading="lazy" /></span>' +
       '<span class="body"><span class="meta">ISSUE ' + issue.label + ' · ' + tax.angle + '</span>' +
       '<b>' + issue.switchTitle + '</b>' +
       '<span class="tax">' + tax.category + ' · ' + tax.subcategory + '<br />' +
-      tax.tags.map(function (tag) { return "#" + tag; }).join(" ") + '</span></span></button>';
+      tax.tags.map(function (tag) { return "#" + tag; }).join(" ") + '</span></span></a>';
   }).join("");
+}
+
+function issueHref(issue) { return "#/issue/" + issue.no; }
+function archiveHref(state) {
+  var params = new URLSearchParams();
+  if (state.category !== "전체") params.set("category", state.category);
+  if (state.subcategory !== "전체") params.set("subcategory", state.subcategory);
+  if (state.angle !== "전체") params.set("angle", state.angle);
+  if (state.query.trim()) params.set("q", state.query.trim());
+  if (state.sort !== "latest") params.set("sort", state.sort);
+  var qs = params.toString();
+  return "#/" + (qs ? "?" + qs : "");
+}
+function syncArchiveHash() {
+  if (history.replaceState) history.replaceState(null, "", archiveHref(archiveState));
+}
+function issueCardHtml(issue) {
+  var tax = archiveTaxonomy(issue);
+  return '<a class="issue-card" href="' + issueHref(issue) + '">' +
+    '<span class="thumb"><img src="' + issue.cover.photo.img + '" alt="" loading="lazy" /></span>' +
+    '<span class="body"><span class="meta">ISSUE ' + issue.label + ' · ' + tax.angle + '</span>' +
+    '<b>' + issue.switchTitle + '</b><span class="tax">' + tax.category + ' · ' + tax.subcategory +
+    '<br />' + tax.tags.map(function (tag) { return "#" + tag; }).join(" ") + '</span></span></a>';
+}
+function renderHomeFeature() {
+  var issue = ISSUES[0];
+  var tax = archiveTaxonomy(issue);
+  document.getElementById("home-feature").innerHTML =
+    '<div><div class="kicker">LATEST ISSUE · ' + issue.label + ' · ' + tax.angle + '</div>' +
+    '<h2>' + issue.switchTitle + '</h2><p class="deck">' + issue.cover.deck + '</p>' +
+    '<div class="meta-line"><span>' + tax.category + '</span><span>' + tax.subcategory + '</span>' +
+    tax.tags.map(function (tag) { return '<span>#' + tag + '</span>'; }).join("") + '</div>' +
+    '<a class="read-link" href="' + issueHref(issue) + '">이 호 읽기</a></div>' +
+    '<figure><div class="frame"><img src="' + issue.cover.photo.img + '" alt="' + issue.cover.photo.alt + '" /></div>' +
+    '<figcaption class="caption"><b>최신 표지.</b> 전체 컷과 프롬프트는 호 서브페이지에서 봅니다.</figcaption></figure>';
+}
+function relatedIssues(issue) {
+  var tax = archiveTaxonomy(issue);
+  return ISSUES.filter(function (other) { return other !== issue; }).map(function (other) {
+    var ot = archiveTaxonomy(other);
+    var score = 0;
+    if (ot.category === tax.category) score += 3;
+    if (ot.subcategory === tax.subcategory) score += 2;
+    if (ot.angle === tax.angle) score += 2;
+    ot.tags.forEach(function (tag) { if (tax.tags.indexOf(tag) !== -1) score += 1; });
+    return { issue: other, score: score };
+  }).sort(function (a, b) { return b.score - a.score; }).slice(0, 3).map(function (x) { return x.issue; });
+}
+function renderIssueChrome() {
+  var tax = archiveTaxonomy(activeIssue);
+  var catState = { category: tax.category, subcategory: "전체", angle: "전체", query: "", sort: "latest" };
+  var subState = { category: tax.category, subcategory: tax.subcategory, angle: "전체", query: "", sort: "latest" };
+  var angleState = { category: "전체", subcategory: "전체", angle: tax.angle, query: "", sort: "latest" };
+  document.getElementById("issue-breadcrumb").innerHTML =
+    '<a class="back" href="' + archiveHref(archiveState) + '">← 아카이브</a>' +
+    '<a href="' + archiveHref(catState) + '">' + tax.category + '</a><span class="sep">/</span>' +
+    '<a href="' + archiveHref(subState) + '">' + tax.subcategory + '</a><span class="sep">/</span>' +
+    '<a href="' + archiveHref(angleState) + '">' + tax.angle + '</a><span class="sep">/</span>' +
+    '<span>ISSUE ' + activeIssue.label + '</span>';
+  var related = relatedIssues(activeIssue);
+  document.getElementById("related-issues").innerHTML =
+    '<h2>관련 호</h2><p>같은 대분류·소분류·각도·태그를 기준으로 이어 읽습니다.</p>' +
+    '<div class="issue-grid">' + related.map(issueCardHtml).join("") + '</div>';
+  var idx = ISSUES.indexOf(activeIssue);
+  var newer = idx > 0 ? ISSUES[idx - 1] : null;
+  var older = idx < ISSUES.length - 1 ? ISSUES[idx + 1] : null;
+  document.getElementById("issue-nav").innerHTML =
+    (older ? '<a href="' + issueHref(older) + '"><small>이전 호 · ' + older.label + '</small><b>' + older.switchTitle + '</b></a>' : '<span></span>') +
+    (newer ? '<a href="' + issueHref(newer) + '"><small>다음 호 · ' + newer.label + '</small><b>' + newer.switchTitle + '</b></a>' : '<span></span>');
+}
+function showHome() {
+  document.getElementById("home-view").hidden = false;
+  document.getElementById("issue-view").hidden = true;
+  document.getElementById("topbar-issue").textContent = "ARCHIVE";
+  document.getElementById("colophon-issue").textContent = "RE:LOOK — Archive";
+  document.title = "RE:LOOK — AI 룩북 프롬프트 매거진";
+  renderHomeFeature();
+  renderSwitch();
+}
+function showIssue(issue) {
+  ISSUES.forEach(function (item) { document.getElementById(item.id).hidden = item !== issue; });
+  activeIssue = issue;
+  document.getElementById("home-view").hidden = true;
+  document.getElementById("issue-view").hidden = false;
+  document.getElementById("topbar-issue").textContent = issue.label;
+  document.getElementById("colophon-issue").textContent = "RE:LOOK — Issue " + issue.label;
+  document.title = issue.docTitle;
+  renderToc();
+  renderIssueChrome();
+}
+function applyRoute() {
+  var hash = location.hash || "#/";
+  var legacy = hash.match(/^#issue-(\d+)$/);
+  if (legacy) {
+    if (history.replaceState) history.replaceState(null, "", "#/issue/" + legacy[1]);
+    hash = "#/issue/" + legacy[1];
+  }
+  var issueMatch = hash.match(/^#\/issue\/(\d+)$/);
+  if (issueMatch) {
+    var issue = ISSUES.filter(function (item) { return item.no === issueMatch[1]; })[0];
+    if (issue) { showIssue(issue); window.scrollTo(0, 0); return; }
+  }
+  var query = hash.indexOf("?") !== -1 ? hash.slice(hash.indexOf("?") + 1) : "";
+  var params = new URLSearchParams(query);
+  archiveState.category = params.get("category") || "전체";
+  archiveState.subcategory = params.get("subcategory") || "전체";
+  archiveState.angle = params.get("angle") || "전체";
+  archiveState.query = params.get("q") || "";
+  archiveState.sort = params.get("sort") === "oldest" ? "oldest" : "latest";
+  archiveState.visible = 8;
+  document.getElementById("archive-search").value = archiveState.query;
+  showHome();
+  window.scrollTo(0, 0);
 }
 
 function renderToc() {
@@ -1383,8 +1563,11 @@ function renderToc() {
 document.getElementById("issues").innerHTML = ISSUES.map(function (issue, i) {
   return renderIssue(issue, i === 0);
 }).join("");
+renderHomeFeature();
 renderSwitch();
 renderToc();
+applyRoute();
+window.addEventListener("hashchange", applyRoute);
 
 /* 프롬프트 랩 + 복사 + 투표 바인딩 (호별 데이터 기준) */
 ISSUES.forEach(function (issue) {
@@ -1473,7 +1656,8 @@ ISSUES.forEach(function (issue) {
   });
 });
 
-/* 아카이브 필터 · 검색 · 정렬 · 더보기 · 호 전환 */
+/* 아카이브 필터 · 검색 · 정렬 · 더보기.
+   카드 선택은 링크 라우팅(#/issue/04)으로 서브페이지를 연다. */
 document.getElementById("archive-explorer").addEventListener("click", function (e) {
   var filter = e.target.closest("button[data-filter-key]");
   if (filter && !filter.disabled) {
@@ -1481,6 +1665,7 @@ document.getElementById("archive-explorer").addEventListener("click", function (
     if (filter.dataset.filterKey === "category") archiveState.subcategory = "전체";
     archiveState.visible = 8;
     renderSwitch();
+    syncArchiveHash();
     return;
   }
   var sort = e.target.closest("button[data-sort-value]");
@@ -1488,34 +1673,19 @@ document.getElementById("archive-explorer").addEventListener("click", function (
     archiveState.sort = sort.dataset.sortValue;
     archiveState.visible = 8;
     renderSwitch();
+    syncArchiveHash();
     return;
   }
   if (e.target.closest("#archive-more")) {
     archiveState.visible += 8;
     renderSwitch();
-    return;
   }
-  var btn = e.target.closest("button[data-issue-target]");
-  if (!btn) return;
-  var next = ISSUES.filter(function (i) { return i.id === btn.dataset.issueTarget; })[0];
-  if (!next) return;
-  if (next !== activeIssue) {
-    document.getElementById(activeIssue.id).hidden = true;
-    document.getElementById(next.id).hidden = false;
-    activeIssue = next;
-    renderToc();
-    document.getElementById("topbar-issue").textContent = next.label;
-    document.getElementById("colophon-issue").textContent = "RE:LOOK — Issue " + next.label;
-    document.title = next.docTitle;
-    if (history.replaceState) history.replaceState(null, "", "#" + next.id);
-  }
-  renderSwitch();
-  document.getElementById(next.id).scrollIntoView({ behavior: "smooth", block: "start" });
 });
 document.getElementById("archive-search").addEventListener("input", function (e) {
   archiveState.query = e.target.value;
   archiveState.visible = 8;
   renderSwitch();
+  syncArchiveHash();
 });
 
 /* 지면 내 이동 (목차 · 표지 라인 · 컷 카드 공용) */
