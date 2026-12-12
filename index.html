@@ -54,17 +54,43 @@
     font-size:clamp(17px,3vw,26px);letter-spacing:.22em;text-indent:.22em}
   .masthead .sub{margin-top:8px;font-size:13px;color:var(--ink2)}
 
-  .issue-switch{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));border-bottom:1px solid var(--line)}
-  .issue-switch button{background:none;border:none;border-left:1px solid var(--hair);min-width:0;
-    padding:16px 12px;text-align:left;color:var(--ink2);display:flex;gap:10px;align-items:baseline}
-  .issue-switch button:first-child{border-left:none}
-  .issue-switch .no{font-family:var(--latin);font-weight:900;font-size:clamp(24px,5vw,40px);line-height:1;color:var(--hair)}
-  .issue-switch .t{min-width:0}
-  .issue-switch .t b{display:block;font-family:var(--serif);font-weight:900;font-size:clamp(14px,2.6vw,18px);color:var(--ink2);line-height:1.35}
-  .issue-switch .t small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;line-height:1.5}
-  .issue-switch button[aria-selected="true"]{background:var(--ink);color:#cfc3ab}
-  .issue-switch button[aria-selected="true"] .no{color:#e08a97}
-  .issue-switch button[aria-selected="true"] .t b{color:var(--cream)}
+  /* 아카이브 탐색: 호가 늘어도 메뉴를 늘리지 않고 분류·검색·더보기로 확장 */
+  .archive-explorer{border-bottom:1px solid var(--line);padding:18px 0 16px}
+  .archive-head{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}
+  .archive-head h2{font-family:var(--serif);font-size:clamp(22px,4vw,34px);line-height:1.2;margin:0}
+  .archive-head p{margin:0;color:var(--ink2);font-size:13.5px}
+  .archive-tools{display:grid;gap:10px;margin-top:14px}
+  @media(min-width:900px){.archive-tools{grid-template-columns:minmax(240px,1fr) auto;align-items:center}}
+  .archive-search{width:100%;min-height:48px;border:1px solid var(--line);background:rgba(255,255,255,.35);
+    padding:10px 14px;font:inherit;color:var(--ink);border-radius:0}
+  .archive-search:focus{outline:2px solid var(--rose);outline-offset:2px}
+  .archive-sort{display:flex;gap:6px;flex-wrap:wrap}
+  .filter-row{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  .filter-label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);
+    font-weight:600;margin:8px 0 2px}
+  .filter-chip{flex:0 0 auto;border:1px solid var(--hair);background:transparent;color:var(--ink2);
+    padding:7px 12px;font-size:13px;font-weight:700;line-height:1.25}
+  .filter-chip small{font-family:var(--mono);font-weight:400;margin-left:5px;color:inherit;opacity:.75}
+  .filter-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+  .filter-chip:disabled{opacity:.38;cursor:not-allowed}
+  .archive-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  .issue-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+  @media(min-width:900px){.issue-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
+  .issue-card{border:1px solid var(--hair);background:rgba(255,255,255,.22);padding:0;text-align:left;color:var(--ink);
+    display:flex;flex-direction:column;min-width:0;overflow:hidden}
+  .issue-card .thumb{aspect-ratio:4/5;overflow:hidden;background:var(--paper2)}
+  .issue-card .thumb img{transition:transform .35s ease}
+  .issue-card:hover .thumb img{transform:scale(1.025)}
+  .issue-card .body{padding:12px;display:grid;gap:6px}
+  .issue-card .meta{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--rose);font-weight:600}
+  .issue-card b{font-family:var(--serif);font-size:16px;line-height:1.4}
+  .issue-card .tax{font-size:12.5px;color:var(--ink2);line-height:1.5}
+  .issue-card[aria-selected="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+  .archive-empty{border:1px solid var(--hair);padding:24px;margin-top:14px;color:var(--ink2);text-align:center}
+  .archive-more{display:block;margin:16px auto 0;border:1px solid var(--line);background:transparent;color:var(--ink);
+    padding:10px 22px;font-weight:900}
+  .archive-more:hover{background:var(--ink);color:var(--cream)}
   nav.toc{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;
     border-bottom:1px solid var(--line);padding:6px 0}
   nav.toc button{background:none;border:none;font-size:13.5px;font-weight:700;
@@ -330,8 +356,28 @@
     <p class="sub">룩을 다시 보고, 무드를 재해석하고, 프롬프트로 다시 만든다 — 컷과 그 컷을 만든 문장을 한 지면에 싣습니다.</p>
   </header>
 
-  <!-- 호 전환 · 목차 · 본문은 전부 데이터(ISSUES)에서 렌더링된다 -->
-  <div class="issue-switch" id="issue-switch" role="tablist" aria-label="호 선택"></div>
+  <!-- 아카이브 탐색 · 목차 · 본문은 전부 데이터(ISSUES)에서 렌더링된다.
+       호가 늘어나도 상단 메뉴를 늘리지 않고 대분류·소분류·각도·검색·더보기로 찾는다. -->
+  <section class="archive-explorer" id="archive-explorer" aria-label="RE:LOOK 아카이브 탐색">
+    <div class="archive-head">
+      <h2>아카이브</h2>
+      <p>대분류와 소분류, 각도로 좁혀 보고 필요한 호만 펼칩니다.</p>
+    </div>
+    <div class="archive-tools">
+      <input class="archive-search" id="archive-search" type="search" placeholder="제목, 소재, 태그 검색" aria-label="아카이브 검색" />
+      <div class="archive-sort" id="archive-sort" aria-label="정렬"></div>
+    </div>
+    <div class="filter-label">대분류</div>
+    <div class="filter-row" id="category-filters" aria-label="대분류 필터"></div>
+    <div class="filter-label">소분류</div>
+    <div class="filter-row" id="subcategory-filters" aria-label="소분류 필터"></div>
+    <div class="filter-label">각도</div>
+    <div class="filter-row" id="angle-filters" aria-label="각도 필터"></div>
+    <div class="archive-meta"><span id="archive-count"></span><span>최신 호부터 · 한 번에 8개씩</span></div>
+    <div class="issue-grid" id="issue-switch" role="listbox" aria-label="호 선택"></div>
+    <div class="archive-empty" id="archive-empty" hidden>조건에 맞는 호가 없습니다. 필터를 줄여 보세요.</div>
+    <button class="archive-more" id="archive-more" type="button" hidden>더 보기</button>
+  </section>
   <nav class="toc" id="toc" aria-label="목차"></nav>
 </div>
 
@@ -414,6 +460,7 @@ var ISSUES = [
     id: "issue-04", no: "04", label: "No.04",
     switchMeta: "Latest · 실패 교정",
     switchTitle: "트렌치 벨트, 묶는 위치가 룩을 바꾼다",
+    category: "드라마·영화", subcategory: "오피스룩", tags: ["드라마", "오피스룩", "트렌치", "벨트"],
     docTitle: "RE:LOOK — ISSUE No.04 · 트렌치 벨트, 묶는 위치가 룩을 바꾼다",
     layout: "C",
     sections: ["cover", "anatomy", "cuts", "vote", "prompts", "reel", "next", "sources"],
@@ -562,6 +609,7 @@ var ISSUES = [
     id: "issue-03", no: "03", label: "No.03",
     switchMeta: "Archive · 조명 비교",
     switchTitle: "무대에서 반짝인 은색 재킷, 낮에도 입을까?",
+    category: "무대패션", subcategory: "아이돌 무대", tags: ["무대", "실버", "재킷", "조명"],
     docTitle: "RE:LOOK — ISSUE No.03 · 무대에서 반짝인 은색 재킷, 낮에도 입을까?",
     layout: "B",
     sections: ["cover", "prompts", "cuts", "anatomy", "reel", "vote", "next", "sources"],
@@ -709,6 +757,7 @@ var ISSUES = [
     id: "issue-02", no: "02", label: "No.02",
     switchMeta: "Archive · 시대 반전",
     switchTitle: "1932년 양장, 2026년에도 입을 수 있을까?",
+    category: "드라마·영화", subcategory: "시대극", tags: ["드라마", "시대극", "크림 셋업", "클래식"],
     docTitle: "RE:LOOK — ISSUE No.02 · 1932년 양장, 2026년에도 입을 수 있을까?",
     layout: "A",
     sections: ["cover", "cuts", "anatomy", "prompts", "reel", "vote", "next", "sources"],
@@ -858,6 +907,7 @@ var ISSUES = [
     id: "issue-01", no: "01", label: "No.01",
     switchMeta: "Archive · 가격 반전",
     switchTitle: "15만 원 재킷 vs 229만 원 부츠",
+    category: "공항패션", subcategory: "아이돌 공항", tags: ["공항", "올블랙", "퍼 재킷", "부츠"],
     docTitle: "RE:LOOK — ISSUE No.01 · 15만 원 재킷 vs 229만 원 부츠",
     layout: "B",
     /* 섹션 순서 변형 예시: 투표를 프롬프트 랩보다 앞에 둔다 */
@@ -1230,12 +1280,92 @@ function renderIssue(issue, isActive) {
     (isActive ? "" : " hidden") + ">" + body + "</article>";
 }
 
+var ARCHIVE_CATEGORIES = ["공항패션", "드라마·영화", "무대패션", "셀럽·일상"];
+var archiveState = { category: "전체", subcategory: "전체", angle: "전체", query: "", sort: "latest", visible: 8 };
+
+function archiveTaxonomy(issue) {
+  return {
+    category: issue.category || "미분류",
+    subcategory: issue.subcategory || "기타",
+    angle: (issue.plan && issue.plan.angle) || "기타",
+    tags: issue.tags || []
+  };
+}
+function archiveCounts(key) {
+  var counts = {};
+  ISSUES.forEach(function (issue) {
+    var tax = archiveTaxonomy(issue);
+    if (key === "subcategory" && archiveState.category !== "전체" && tax.category !== archiveState.category) return;
+    var value = tax[key];
+    counts[value] = (counts[value] || 0) + 1;
+  });
+  return counts;
+}
+function archiveOptions(key, preferred) {
+  var counts = archiveCounts(key);
+  var values = Object.keys(counts);
+  if (preferred) {
+    values = preferred.concat(values.filter(function (v) { return preferred.indexOf(v) === -1; }));
+  }
+  return ["전체"].concat(values).map(function (value) {
+    return { value: value, count: value === "전체" ? Object.keys(counts).reduce(function (sum, k) { return sum + counts[k]; }, 0) : (counts[value] || 0) };
+  });
+}
+function filteredIssues() {
+  var q = archiveState.query.trim().toLowerCase();
+  var list = ISSUES.filter(function (issue) {
+    var tax = archiveTaxonomy(issue);
+    if (archiveState.category !== "전체" && tax.category !== archiveState.category) return false;
+    if (archiveState.subcategory !== "전체" && tax.subcategory !== archiveState.subcategory) return false;
+    if (archiveState.angle !== "전체" && tax.angle !== archiveState.angle) return false;
+    if (!q) return true;
+    var haystack = [issue.label, issue.switchTitle, tax.category, tax.subcategory, tax.angle,
+      issue.plan && issue.plan.material, tax.tags.join(" ")].join(" ").toLowerCase();
+    return haystack.indexOf(q) !== -1;
+  });
+  return archiveState.sort === "oldest" ? list.slice().reverse() : list;
+}
+function renderFilterRow(id, key, preferred) {
+  document.getElementById(id).innerHTML = archiveOptions(key, preferred).map(function (option) {
+    var selected = archiveState[key] === option.value;
+    return '<button type="button" class="filter-chip" aria-pressed="' + selected +
+      '" data-filter-key="' + key + '" data-filter-value="' + option.value + '"' +
+      (option.count === 0 ? " disabled" : "") + '>' + option.value +
+      '<small>' + option.count + '</small></button>';
+  }).join("");
+}
+function renderArchiveControls() {
+  renderFilterRow("category-filters", "category", ARCHIVE_CATEGORIES);
+  renderFilterRow("subcategory-filters", "subcategory");
+  renderFilterRow("angle-filters", "angle");
+  document.getElementById("archive-sort").innerHTML = [
+    { value: "latest", label: "최신순" },
+    { value: "oldest", label: "오래된순" }
+  ].map(function (option) {
+    return '<button type="button" class="filter-chip" aria-pressed="' +
+      (archiveState.sort === option.value) + '" data-sort-value="' + option.value + '">' +
+      option.label + '</button>';
+  }).join("");
+}
 function renderSwitch() {
-  document.getElementById("issue-switch").innerHTML = ISSUES.map(function (issue) {
-    return '<button type="button" role="tab" aria-selected="' + (issue === activeIssue ? "true" : "false") +
-      '" data-issue-target="' + issue.id + '">' +
-      '<span class="no">' + issue.no + '</span><span class="t"><small>' + issue.switchMeta +
-      "</small><b>" + issue.switchTitle + "</b></span></button>";
+  renderArchiveControls();
+  var list = filteredIssues();
+  var visible = list.slice(0, archiveState.visible);
+  document.getElementById("archive-count").textContent =
+    "총 " + ISSUES.length + "호 중 " + list.length + "호 표시";
+  document.getElementById("archive-empty").hidden = list.length !== 0;
+  var more = document.getElementById("archive-more");
+  more.hidden = visible.length >= list.length;
+  more.textContent = "더 보기 (" + visible.length + " / " + list.length + ")";
+  document.getElementById("issue-switch").innerHTML = visible.map(function (issue) {
+    var tax = archiveTaxonomy(issue);
+    return '<button type="button" class="issue-card" role="option" aria-selected="' +
+      (issue === activeIssue ? "true" : "false") + '" data-issue-target="' + issue.id + '">' +
+      '<span class="thumb"><img src="' + issue.cover.photo.img + '" alt="" loading="lazy" /></span>' +
+      '<span class="body"><span class="meta">ISSUE ' + issue.label + ' · ' + tax.angle + '</span>' +
+      '<b>' + issue.switchTitle + '</b>' +
+      '<span class="tax">' + tax.category + ' · ' + tax.subcategory + '<br />' +
+      tax.tags.map(function (tag) { return "#" + tag; }).join(" ") + '</span></span></button>';
   }).join("");
 }
 
@@ -1343,21 +1473,49 @@ ISSUES.forEach(function (issue) {
   });
 });
 
-/* 호 전환 */
-document.getElementById("issue-switch").addEventListener("click", function (e) {
+/* 아카이브 필터 · 검색 · 정렬 · 더보기 · 호 전환 */
+document.getElementById("archive-explorer").addEventListener("click", function (e) {
+  var filter = e.target.closest("button[data-filter-key]");
+  if (filter && !filter.disabled) {
+    archiveState[filter.dataset.filterKey] = filter.dataset.filterValue;
+    if (filter.dataset.filterKey === "category") archiveState.subcategory = "전체";
+    archiveState.visible = 8;
+    renderSwitch();
+    return;
+  }
+  var sort = e.target.closest("button[data-sort-value]");
+  if (sort) {
+    archiveState.sort = sort.dataset.sortValue;
+    archiveState.visible = 8;
+    renderSwitch();
+    return;
+  }
+  if (e.target.closest("#archive-more")) {
+    archiveState.visible += 8;
+    renderSwitch();
+    return;
+  }
   var btn = e.target.closest("button[data-issue-target]");
   if (!btn) return;
   var next = ISSUES.filter(function (i) { return i.id === btn.dataset.issueTarget; })[0];
-  if (!next || next === activeIssue) return;
-  document.getElementById(activeIssue.id).hidden = true;
-  document.getElementById(next.id).hidden = false;
-  activeIssue = next;
+  if (!next) return;
+  if (next !== activeIssue) {
+    document.getElementById(activeIssue.id).hidden = true;
+    document.getElementById(next.id).hidden = false;
+    activeIssue = next;
+    renderToc();
+    document.getElementById("topbar-issue").textContent = next.label;
+    document.getElementById("colophon-issue").textContent = "RE:LOOK — Issue " + next.label;
+    document.title = next.docTitle;
+    if (history.replaceState) history.replaceState(null, "", "#" + next.id);
+  }
   renderSwitch();
-  renderToc();
-  document.getElementById("topbar-issue").textContent = next.label;
-  document.getElementById("colophon-issue").textContent = "RE:LOOK — Issue " + next.label;
-  document.title = next.docTitle;
-  document.getElementById("issue-switch").scrollIntoView({ behavior: "smooth", block: "start" });
+  document.getElementById(next.id).scrollIntoView({ behavior: "smooth", block: "start" });
+});
+document.getElementById("archive-search").addEventListener("input", function (e) {
+  archiveState.query = e.target.value;
+  archiveState.visible = 8;
+  renderSwitch();
 });
 
 /* 지면 내 이동 (목차 · 표지 라인 · 컷 카드 공용) */
