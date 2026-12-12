@@ -133,6 +133,40 @@
   .related h2{font-family:var(--serif);font-size:clamp(24px,4vw,36px);margin:0}
   .related p{color:var(--ink2);margin:8px 0 0}
   .issue-card{text-decoration:none}
+  /* ---------- 수익 영역: 광고·제휴·디지털 상품 자리 ----------
+     실제 광고/제휴 링크가 붙기 전까지는 비워 두되, 위치와 크기와 고지를 먼저 고정한다.
+     클릭을 속이는 가짜 광고는 넣지 않는다. */
+  .revenue-slot{border:1px dashed var(--rose);background:rgba(169,44,61,.045);padding:18px;margin:28px 0;
+    display:grid;gap:8px}
+  @media(min-width:900px){.revenue-slot{grid-template-columns:1fr auto;align-items:center;padding:22px 24px}}
+  .revenue-slot .ad-label{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--rose);font-weight:600}
+  .revenue-slot h3{font-family:var(--serif);font-size:clamp(20px,3vw,28px);line-height:1.3;margin:0}
+  .revenue-slot p{margin:0;color:var(--ink2);font-size:14.5px;max-width:44em}
+  .revenue-slot .slot-cta{border:1px solid var(--line);background:var(--paper);color:var(--ink);
+    padding:10px 16px;font-weight:900;white-space:nowrap}
+  .revenue-slot .slot-cta[disabled]{opacity:.72;cursor:not-allowed}
+  .revenue-card{border:1px dashed var(--rose);background:rgba(169,44,61,.05);padding:16px;
+    display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:100%}
+  .revenue-card .ad-label{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);font-weight:600}
+  .revenue-card b{font-family:var(--serif);font-size:20px;line-height:1.35}
+  .revenue-card p{margin:0;color:var(--ink2);font-size:13.5px}
+  .revenue-strip{display:grid;gap:0;border-top:3px double var(--line);border-bottom:1px solid var(--line);margin:42px 0 8px}
+  @media(min-width:900px){.revenue-strip{grid-template-columns:repeat(3,1fr)}}
+  .revenue-item{padding:20px 0;border-bottom:1px solid var(--hair)}
+  @media(min-width:900px){.revenue-item{padding:22px 22px 24px 0;border-bottom:none;border-right:1px solid var(--hair)}
+    .revenue-item:last-child{border-right:none;padding-right:0}}
+  .revenue-item .ad-label{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);font-weight:600}
+  .revenue-item b{display:block;font-family:var(--serif);font-size:20px;margin:7px 0}
+  .revenue-item p{margin:0;color:var(--ink2);font-size:14px}
+  .sticky-revenue{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:30;
+    background:var(--ink);color:var(--cream);display:flex;gap:12px;align-items:center;justify-content:space-between;
+    padding:12px 14px;box-shadow:0 14px 36px rgba(0,0,0,.22)}
+  @media(min-width:900px){.sticky-revenue{left:auto;right:28px;width:420px}}
+  .sticky-revenue small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#e08a97}
+  .sticky-revenue b{font-family:var(--serif);font-size:16px;line-height:1.35}
+  .sticky-revenue button{border:1px solid rgba(245,239,228,.5);background:transparent;color:var(--cream);
+    padding:8px 12px;font-weight:900;white-space:nowrap}
   nav.toc{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;
     border-bottom:1px solid var(--line);padding:6px 0}
   nav.toc button{background:none;border:none;font-size:13.5px;font-weight:700;
@@ -404,6 +438,15 @@
 <div class="wrap" id="home-view">
   <section class="home-feature" id="home-feature" aria-label="최신 호"></section>
 
+  <aside class="revenue-slot" data-ad-slot="home-lead-native" aria-label="광고 및 제휴 영역">
+    <div>
+      <div class="ad-label">AD · 제휴 영역 준비 중</div>
+      <h3>최신 호를 본 독자가 다음으로 누를 자리</h3>
+      <p>패션 제휴, 브랜드 협찬, 프롬프트 상품이 붙을 메인 수익 슬롯입니다. 실제 링크가 연결되기 전까지는 비워 두고, 연결 시 광고·제휴 고지를 함께 표시합니다.</p>
+    </div>
+    <button class="slot-cta" type="button" disabled>연결 준비 중</button>
+  </aside>
+
   <section class="archive-explorer" id="archive-explorer" aria-label="RE:LOOK 아카이브 탐색">
     <div class="archive-head">
       <h2>아카이브</h2>
@@ -433,6 +476,21 @@
       <div class="guide-step"><span class="no">03</span><b>프롬프트로 다시 만든다</b><p>컷별 프롬프트와 영상 설계까지 공개해 독자가 직접 재현할 수 있게 합니다.</p></div>
     </div>
   </section>
+
+  <section class="revenue-strip" aria-label="RE:LOOK 수익 연결 영역">
+    <div class="revenue-item" data-ad-slot="home-affiliate">
+      <span class="ad-label">Affiliate</span><b>비슷한 코디 찾기</b>
+      <p>호별 룩과 연결되는 제휴 상품 영역. 동일 상품이 확인되지 않으면 비슷한 코디로만 표기합니다.</p>
+    </div>
+    <div class="revenue-item" data-ad-slot="home-digital-product">
+      <span class="ad-label">Digital Product</span><b>프롬프트 팩</b>
+      <p>컷 설계, 영상 프롬프트, QC 체크리스트를 묶은 디지털 상품 영역.</p>
+    </div>
+    <div class="revenue-item" data-ad-slot="home-newsletter">
+      <span class="ad-label">Lead</span><b>새 호 알림</b>
+      <p>검색과 SNS에서 온 독자를 다시 부르는 구독·알림 영역. 광고보다 먼저 쌓아야 하는 자산입니다.</p>
+    </div>
+  </section>
 </div>
 
 <!-- 호 상세 = 서브페이지. 홈의 필터와 본문이 한 화면에서 섞이지 않는다. -->
@@ -448,6 +506,10 @@
     <section class="related" id="related-issues" aria-label="관련 호"></section>
     <nav class="issue-nav" id="issue-nav" aria-label="이전 다음 호"></nav>
   </div>
+  <aside class="sticky-revenue" id="sticky-revenue" data-ad-slot="issue-sticky" aria-label="제휴 및 상품 영역">
+    <div><small>AD · 제휴 준비 중</small><b id="sticky-revenue-title">비슷한 코디와 프롬프트 팩</b></div>
+    <button type="button" id="sticky-revenue-close" aria-label="수익 영역 닫기">닫기</button>
+  </aside>
 </div>
 
 <noscript><div class="wrap"><p style="padding:32px 0">RE:LOOK 지면은 자바스크립트로 호별 데이터를 조립해 보여줍니다. 브라우저에서 자바스크립트를 켜 주세요.</p></div></noscript>
@@ -1337,12 +1399,44 @@ validateIssues(ISSUES);
 var labState = {};   /* issue.id → { current, select } */
 var activeIssue = ISSUES[0];
 
+function revenueSlotHtml(kind, issue) {
+  var tax = archiveTaxonomy(issue);
+  var slots = {
+    shop: {
+      label: "AD · 제휴 영역 준비 중",
+      title: "이 룩과 비슷한 코디 찾기",
+      text: tax.category + " · " + tax.subcategory + " 룩을 본 독자가 상품으로 이동할 자리입니다. 동일 상품이 확인되지 않으면 비슷한 코디로만 연결하고, 제휴 고지를 함께 표시합니다.",
+      cta: "제휴 연결 준비 중"
+    },
+    prompt: {
+      label: "Digital Product · 준비 중",
+      title: "이 컷들을 만든 프롬프트 팩",
+      text: "무료 공개 프롬프트를 본 독자가 더 깊은 설계표, 변형 프롬프트, QC 체크리스트로 이동할 자리입니다.",
+      cta: "상품 준비 중"
+    },
+    sponsor: {
+      label: "Sponsor · 광고 영역 준비 중",
+      title: "다음 호로 넘어가기 전 브랜드 슬롯",
+      text: "관련 호를 보기 직전의 네이티브 광고 자리입니다. 콘텐츠와 광고를 섞어 속이지 않고, 광고 표기를 유지합니다.",
+      cta: "광고 연결 준비 중"
+    }
+  };
+  var slot = slots[kind];
+  return '<div class="wrap"><aside class="revenue-slot" data-ad-slot="issue-' + kind + '" aria-label="수익 연결 영역">' +
+    '<div><div class="ad-label">' + slot.label + '</div><h3>' + slot.title + '</h3><p>' + slot.text + '</p></div>' +
+    '<button class="slot-cta" type="button" disabled>' + slot.cta + '</button></aside></div>';
+}
+
 function renderIssue(issue, isActive) {
   var num = 0;
   var body = issue.sections.map(function (key) {
     if (!BLOCKS[key]) { console.warn("[RE:LOOK] 알 수 없는 블록: " + key); return ""; }
     if (key !== "cover" && key !== "next" && key !== "sources") num += 1;
-    return BLOCKS[key](issue, { num: num });
+    var html = BLOCKS[key](issue, { num: num });
+    if (key === "anatomy") html += revenueSlotHtml("shop", issue);
+    if (key === "prompts") html += revenueSlotHtml("prompt", issue);
+    if (key === "next") html = revenueSlotHtml("sponsor", issue) + html;
+    return html;
   }).join("");
   return '<article id="' + issue.id + '" class="layout-' + issue.layout.toLowerCase() + '"' +
     (isActive ? "" : " hidden") + ">" + body + "</article>";
@@ -1425,7 +1519,7 @@ function renderSwitch() {
   var more = document.getElementById("archive-more");
   more.hidden = visible.length >= list.length;
   more.textContent = "더 보기 (" + visible.length + " / " + list.length + ")";
-  document.getElementById("issue-switch").innerHTML = visible.map(function (issue) {
+  var cards = visible.map(function (issue) {
     var tax = archiveTaxonomy(issue);
     return '<a class="issue-card" href="' + issueHref(issue) + '" aria-label="ISSUE ' + issue.label + ' 열기">' +
       '<span class="thumb"><img src="' + issue.cover.photo.img + '" alt="" loading="lazy" /></span>' +
@@ -1433,7 +1527,13 @@ function renderSwitch() {
       '<b>' + issue.switchTitle + '</b>' +
       '<span class="tax">' + tax.category + ' · ' + tax.subcategory + '<br />' +
       tax.tags.map(function (tag) { return "#" + tag; }).join(" ") + '</span></span></a>';
-  }).join("");
+  });
+  var promo = '<aside class="revenue-card" data-ad-slot="archive-grid-native" aria-label="광고 및 제휴 영역">' +
+    '<div><div class="ad-label">AD · 제휴 영역 준비 중</div><b>아카이브 중간 네이티브 슬롯</b>' +
+    '<p>카드 탐색 중간에 자연스럽게 노출되는 수익 자리입니다. 실제 광고가 붙기 전에는 비워 두고, 붙은 뒤에는 광고 표기를 유지합니다.</p></div>' +
+    '<button class="slot-cta" type="button" disabled>연결 준비 중</button></aside>';
+  cards.splice(Math.min(4, cards.length), 0, promo);
+  document.getElementById("issue-switch").innerHTML = cards.join("");
 }
 
 function issueHref(issue) { return "#/issue/" + issue.no; }
@@ -1523,6 +1623,10 @@ function showIssue(issue) {
   document.title = issue.docTitle;
   renderToc();
   renderIssueChrome();
+  var sticky = document.getElementById("sticky-revenue");
+  if (sticky && !window.__relookStickyClosed) sticky.hidden = false;
+  var stickyTitle = document.getElementById("sticky-revenue-title");
+  if (stickyTitle) stickyTitle.textContent = "ISSUE " + issue.label + " 비슷한 코디 · 프롬프트 팩";
 }
 function applyRoute() {
   var hash = location.hash || "#/";
@@ -1568,6 +1672,10 @@ renderSwitch();
 renderToc();
 applyRoute();
 window.addEventListener("hashchange", applyRoute);
+document.getElementById("sticky-revenue-close").addEventListener("click", function () {
+  window.__relookStickyClosed = true;
+  document.getElementById("sticky-revenue").hidden = true;
+});
 
 /* 프롬프트 랩 + 복사 + 투표 바인딩 (호별 데이터 기준) */
 ISSUES.forEach(function (issue) {
