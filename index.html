@@ -6,6 +6,21 @@
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
 <title>RE:LOOK — AI 룩북 프롬프트 매거진</title>
+<meta name="description" content="공항패션·드라마 의상·무대 패션의 무드를 AI 룩북으로 재해석하고, 컷별 프롬프트까지 공개하는 매거진. 모든 인물은 AI로 생성한 가상 인물입니다." />
+<link rel="canonical" href="https://sunghyunida.github.io/relook/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="RE:LOOK" />
+<meta property="og:title" content="RE:LOOK — AI 룩북 프롬프트 매거진" />
+<meta property="og:description" content="룩을 다시 보고, 무드를 재해석하고, 프롬프트로 다시 만든다. 컷과 그 컷을 만든 문장을 한 지면에 싣습니다." />
+<meta property="og:url" content="https://sunghyunida.github.io/relook/" />
+<meta property="og:image" content="https://sunghyunida.github.io/relook/assets/og-cover.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="RE:LOOK AI 룩북 프롬프트 매거진 표지 — 후디에 새틴 스커트와 힐을 신은 가상 모델" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="RE:LOOK — AI 룩북 프롬프트 매거진" />
+<meta name="twitter:description" content="룩을 다시 보고, 무드를 재해석하고, 프롬프트로 다시 만든다." />
+<meta name="twitter:image" content="https://sunghyunida.github.io/relook/assets/og-cover.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;900&display=swap" rel="stylesheet" />
@@ -55,6 +70,25 @@
   .masthead .sub{margin-top:8px;font-size:13px;color:var(--ink2)}
 
   /* 아카이브 탐색: 호가 늘어도 메뉴를 늘리지 않고 분류·검색·더보기로 확장 */
+  .editorial-home{border-top:3px double var(--line);border-bottom:1px solid var(--line);padding:22px 0 24px;margin-top:8px}
+  .editorial-head{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap;margin-bottom:14px}
+  .editorial-head h2{font-family:var(--serif);font-size:clamp(22px,4vw,34px);line-height:1.2;margin:0}
+  .editorial-head p{margin:0;color:var(--ink2);font-size:13.5px}
+  .editor-picks{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,82%);gap:14px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+  .editor-pick{scroll-snap-align:start;text-decoration:none;border-top:1px solid var(--line);padding-top:10px;min-width:0}
+  .editor-pick .thumb{display:block;aspect-ratio:4/5;overflow:hidden;background:var(--paper2)}
+  .editor-pick .meta{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);margin:10px 0 5px}
+  .editor-pick b{display:block;font-family:var(--serif);font-size:20px;line-height:1.35}
+  .editor-pick span.note{display:block;color:var(--ink2);font-size:13.5px;line-height:1.55;margin-top:6px}
+  .angle-collections{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:thin}
+  .angle-collection{flex:0 0 auto;min-height:44px;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);padding:8px 12px;text-decoration:none;font-size:13.5px;background:rgba(255,255,255,.28)}
+  .angle-collection small{font-family:var(--mono);color:var(--rose)}
+  .prompt-guide{display:grid;gap:0;border-top:1px solid var(--hair);margin-top:16px}
+  .prompt-guide a{display:grid;grid-template-columns:88px 1fr auto;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--hair);text-decoration:none;min-height:52px}
+  .prompt-guide .kind{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--rose)}
+  .prompt-guide b{font-family:var(--serif);font-size:16px;line-height:1.4}
+  .prompt-guide .go{font-family:var(--mono);font-size:12px}
+  @media(min-width:900px){.editor-picks{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible}.prompt-guide{grid-template-columns:repeat(3,1fr);gap:22px}.prompt-guide a{grid-template-columns:1fr;align-content:start;gap:5px}.prompt-guide .go{display:none}}
   .archive-explorer{border-bottom:1px solid var(--line);padding:18px 0 16px}
   .archive-head{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}
   .archive-head h2{font-family:var(--serif);font-size:clamp(22px,4vw,34px);line-height:1.2;margin:0}
@@ -458,15 +492,9 @@
 <!-- 홈 = 최신 호 + 아카이브 탐색 허브. 호 본문은 아래 서브페이지 뷰에서만 열린다. -->
 <div class="wrap" id="home-view">
   <section class="home-feature" id="home-feature" aria-label="최신 호"></section>
-
-  <aside class="revenue-slot" data-ad-slot="home-lead-native" aria-label="광고 및 제휴 영역">
-    <div>
-      <div class="ad-label">AD · 제휴 영역 준비 중</div>
-      <h3>최신 호를 본 독자가 다음으로 누를 자리</h3>
-      <p>패션 제휴, 브랜드 협찬, 프롬프트 상품이 붙을 메인 수익 슬롯입니다. 실제 링크가 연결되기 전까지는 비워 두고, 연결 시 광고·제휴 고지를 함께 표시합니다.</p>
-    </div>
-    <button class="slot-cta" type="button" disabled>연결 준비 중</button>
-  </aside>
+  <section class="editorial-home" id="editorial-home" aria-label="에디터 픽과 각도 컬렉션"></section>
+  <!-- 수익 슬롯 위치는 유지하되 실제 링크 연결 전에는 독자 화면에서 숨긴다. -->
+  <aside class="revenue-slot" data-ad-slot="home-lead-native" hidden aria-hidden="true"></aside>
 
   <section class="archive-explorer" id="archive-explorer" aria-label="RE:LOOK 아카이브 탐색">
     <div class="archive-head">
@@ -498,19 +526,10 @@
     </div>
   </section>
 
-  <section class="revenue-strip" aria-label="RE:LOOK 수익 연결 영역">
-    <div class="revenue-item" data-ad-slot="home-affiliate">
-      <span class="ad-label">Affiliate · 준비 중</span><b>비슷한 코디 찾기</b>
-      <p>호별 룩과 연결되는 제휴 상품 영역. 동일 상품이 확인되지 않으면 비슷한 코디로만 표기합니다.</p>
-    </div>
-    <div class="revenue-item" data-ad-slot="home-digital-product">
-      <span class="ad-label">Digital Product · 준비 중</span><b>프롬프트 팩</b>
-      <p>컷 설계, 영상 프롬프트, QC 체크리스트를 묶은 디지털 상품 영역.</p>
-    </div>
-    <div class="revenue-item" data-ad-slot="home-newsletter">
-      <span class="ad-label">Lead · 준비 중</span><b>새 호 알림</b>
-      <p>검색과 SNS에서 온 독자를 다시 부르는 구독·알림 영역. 광고보다 먼저 쌓아야 하는 자산입니다.</p>
-    </div>
+  <section class="revenue-strip" hidden aria-hidden="true">
+    <div class="revenue-item" data-ad-slot="home-affiliate"></div>
+    <div class="revenue-item" data-ad-slot="home-digital-product"></div>
+    <div class="revenue-item" data-ad-slot="home-newsletter"></div>
   </section>
 </div>
 
@@ -527,9 +546,9 @@
     <section class="related" id="related-issues" aria-label="관련 호"></section>
     <nav class="issue-nav" id="issue-nav" aria-label="이전 다음 호"></nav>
   </div>
-  <aside class="sticky-revenue" id="sticky-revenue" data-ad-slot="issue-sticky" aria-label="제휴 및 상품 영역">
-    <div><small>AD · 제휴 준비 중</small><b id="sticky-revenue-title">비슷한 코디와 프롬프트 팩</b></div>
-    <button type="button" id="sticky-revenue-close" aria-label="수익 영역 닫기">닫기</button>
+  <aside class="sticky-revenue" id="sticky-revenue" data-ad-slot="issue-sticky" hidden aria-hidden="true">
+    <div><small></small><b id="sticky-revenue-title"></b></div>
+    <button type="button" id="sticky-revenue-close" aria-label="닫기">닫기</button>
   </aside>
 </div>
 
@@ -637,11 +656,11 @@ var ISSUES = [
         { goto: "prompts", label: "그대로 복사하는 프롬프트", desc: "컷별 프롬프트 공개 · 영상 프롬프트 포함" }
       ],
       photo: {
-        img: "assets/issue06-main.svg",
-        alt: "카페 테라스에 앉아 차콜 후디와 블랙 새틴 스커트, 포인티드 힐을 신은 AI 가상 모델",
+        img: "assets/issue06-street.svg",
+        alt: "거리를 걷는 차콜 후디와 블랙 새틴 스커트, 양쪽 포인티드 힐이 모두 보이는 AI 가상 모델",
         stampA: "RE:LOOK · COVER CUT 01",
         stampB: "후디에 힐, 실수일까 계산일까",
-        caption: "<b>메인컷.</b> 앉은 자세에서 후디 소매와 새틴 스커트, 힐이 한 프레임에 들어온다. 다만 아래쪽 힐이 하단에서 잘려 힐의 증거는 디테일컷이 맡는다."
+        caption: "<b>표지컷.</b> 거리 측면 전신에서 후디, 새틴 스커트의 움직임, 양쪽 힐이 한 번에 읽힌다. 카페 착석컷은 컷 아카이브에서 판정 근거로 이어진다."
       }
     },
     cuts: {
@@ -785,11 +804,11 @@ var ISSUES = [
         { goto: "vote", label: "가방파 vs 얼굴파", desc: "공항 사진에서 먼저 보이는 건 어느 쪽인가" }
       ],
       photo: {
-        img: "assets/issue05-main.svg",
-        alt: "공항에서 큰 크림 토트백을 전경에 두고 걷는 네이비 블레이저 차림의 AI 가상 모델",
+        img: "assets/issue05-hero.svg",
+        alt: "크림 토트백을 어깨에 메고 공항 홀을 걷는 블레이저와 와이드 데님, 스니커즈 전신컷",
         stampA: "RE:LOOK · COVER CUT 01",
         stampB: "먼저 보이는 건 가방이었다",
-        caption: "<b>메인컷.</b> 토트백이 전경을 차지해 시선이 가방에서 얼굴로 이동한다. 다만 가방이 손과 분리돼 떠 보이고 스니커즈는 가려져, 신발 확인은 히어로컷이 맡는다."
+        caption: "<b>표지컷.</b> 어깨에 멘 토트백이 먼저 보이고, 블레이저·와이드 데님·스니커즈까지 한 프레임에서 이어진다. 전경 토트백컷은 컷 아카이브에서 시선 순서를 보여준다."
       }
     },
     cuts: {
@@ -1718,33 +1737,9 @@ var labState = {};   /* issue.id → { current, select } */
 var activeIssue = ISSUES[0];
 
 function revenueSlotHtml(kind, issue) {
-  var tax = archiveTaxonomy(issue);
-  var slots = {
-    shop: {
-      label: "AD · 제휴 영역 준비 중",
-      title: "이 룩과 비슷한 코디 찾기",
-      text: tax.category + " · " + tax.subcategory + " 룩을 본 독자가 상품으로 이동할 자리입니다. 동일 상품이 확인되지 않으면 비슷한 코디로만 연결하고, 제휴 고지를 함께 표시합니다.",
-      cta: "제휴 연결 준비 중"
-    },
-    prompt: {
-      label: "Digital Product · 준비 중",
-      title: "이 컷들을 만든 프롬프트 팩",
-      text: "무료 공개 프롬프트를 본 독자가 더 깊은 설계표, 변형 프롬프트, QC 체크리스트로 이동할 자리입니다.",
-      cta: "상품 준비 중"
-    },
-    sponsor: {
-      label: "Sponsor · 광고 영역 준비 중",
-      title: "다음 호로 넘어가기 전 브랜드 슬롯",
-      text: "관련 호를 보기 직전의 네이티브 광고 자리입니다. 콘텐츠와 광고를 섞어 속이지 않고, 광고 표기를 유지합니다.",
-      cta: "광고 연결 준비 중"
-    }
-  };
-  var slot = slots[kind];
-  return '<div class="wrap"><aside class="revenue-slot" data-ad-slot="issue-' + kind + '" aria-label="수익 연결 영역">' +
-    '<div><div class="ad-label">' + slot.label + '</div><h3>' + slot.title + '</h3><p>' + slot.text + '</p></div>' +
-    '<button class="slot-cta" type="button" disabled>' + slot.cta + '</button></aside></div>';
+  /* 실제 제휴·상품·광고 링크가 연결되기 전에는 위치(data-ad-slot)만 유지하고 독자 화면에서는 숨긴다. */
+  return '<div class="wrap" hidden aria-hidden="true"><aside class="revenue-slot" data-ad-slot="issue-' + kind + '"></aside></div>';
 }
-
 function renderIssue(issue, isActive) {
   var num = 0;
   var body = issue.sections.map(function (key) {
@@ -1846,10 +1841,7 @@ function renderSwitch() {
       '<span class="tax">' + tax.category + ' · ' + tax.subcategory + '<br />' +
       tax.tags.map(function (tag) { return "#" + tag; }).join(" ") + '</span></span></a>';
   });
-  var promo = '<aside class="revenue-card" data-ad-slot="archive-grid-native" aria-label="광고 및 제휴 영역">' +
-    '<div><div class="ad-label">AD · 제휴 영역 준비 중</div><b>아카이브 중간 네이티브 슬롯</b>' +
-    '<p>카드 탐색 중간에 자연스럽게 노출되는 수익 자리입니다. 실제 광고가 붙기 전에는 비워 두고, 붙은 뒤에는 광고 표기를 유지합니다.</p></div>' +
-    '<button class="slot-cta" type="button" disabled>연결 준비 중</button></aside>';
+  var promo = '<aside class="revenue-card" data-ad-slot="archive-grid-native" hidden aria-hidden="true"></aside>';
   cards.splice(Math.min(4, cards.length), 0, promo);
   document.getElementById("issue-switch").innerHTML = cards.join("");
 }
@@ -1875,6 +1867,41 @@ function issueCardHtml(issue) {
     '<span class="body"><span class="meta">ISSUE ' + issue.label + ' · ' + tax.angle + '</span>' +
     '<b>' + issue.switchTitle + '</b><span class="tax">' + tax.category + ' · ' + tax.subcategory +
     '<br />' + tax.tags.map(function (tag) { return "#" + tag; }).join(" ") + '</span></span></a>';
+}
+
+function issueByNo(no) { return ISSUES.filter(function (issue) { return issue.no === no; })[0]; }
+function renderEditorialHome() {
+  var picks = [
+    { issue: issueByNo("01"), note: "숫자 하나로 공항룩의 무게중심을 뒤집는 가격 반전." },
+    { issue: issueByNo("03"), note: "무대 조명과 낮 거리에서 같은 재킷이 어떻게 달라지는지 비교." },
+    { issue: issueByNo("04"), note: "벨트 위치 하나로 출근룩의 주인공이 바뀌는 실패 교정." }
+  ].filter(function (x) { return x.issue; });
+  var angleMap = {};
+  ISSUES.forEach(function (issue) {
+    var angle = archiveTaxonomy(issue).angle;
+    if (!angleMap[angle]) angleMap[angle] = [];
+    angleMap[angle].push(issue);
+  });
+  var angles = Object.keys(angleMap).map(function (angle) {
+    var state = { category: "전체", subcategory: "전체", angle: angle, query: "", sort: "latest" };
+    return '<a class="angle-collection" href="' + archiveHref(state) + '"><span>' + angle + '</span><small>' + angleMap[angle].length + '호</small></a>';
+  }).join("");
+  var promptGuides = [
+    { kind: "Prompt Lab", issue: issueByNo("01"), title: "가격 반전 컷 프롬프트부터 복사하기" },
+    { kind: "Guide", issue: issueByNo("02"), title: "시대 반전 룩을 컷 네 장으로 나누는 법" },
+    { kind: "QC Note", issue: issueByNo("04"), title: "실패 컷을 교정 컷으로 바꾸는 기준" }
+  ].filter(function (x) { return x.issue; }).map(function (x) {
+    return '<a href="' + issueHref(x.issue) + '"><span class="kind">' + x.kind + ' · ' + x.issue.label + '</span><b>' + x.title + '</b><span class="go">열기 →</span></a>';
+  }).join("");
+  document.getElementById("editorial-home").innerHTML =
+    '<div class="editorial-head"><h2>에디터 픽</h2><p>처음 온 독자가 RE:LOOK의 각도를 가장 빨리 이해하는 세 호</p></div>' +
+    '<div class="editor-picks">' + picks.map(function (x) {
+      var tax = archiveTaxonomy(x.issue);
+      return '<a class="editor-pick" href="' + issueHref(x.issue) + '"><span class="thumb"><img src="' + x.issue.cover.photo.img + '" alt="" loading="lazy" /></span>' +
+        '<span class="meta">ISSUE ' + x.issue.label + ' · ' + tax.angle + '</span><b>' + x.issue.switchTitle + '</b><span class="note">' + x.note + '</span></a>';
+    }).join("") + '</div>' +
+    '<div class="angle-collections" aria-label="각도 컬렉션">' + angles + '</div>' +
+    '<nav class="prompt-guide" aria-label="프롬프트와 가이드 입구">' + promptGuides + '</nav>';
 }
 function renderHomeFeature() {
   var issue = ISSUES[0];
@@ -1929,6 +1956,7 @@ function showHome() {
   document.getElementById("colophon-issue").textContent = "RE:LOOK — Archive";
   document.title = "RE:LOOK — AI 룩북 프롬프트 매거진";
   renderHomeFeature();
+  renderEditorialHome();
   renderSwitch();
 }
 function showIssue(issue) {
@@ -1942,9 +1970,7 @@ function showIssue(issue) {
   renderToc();
   renderIssueChrome();
   var sticky = document.getElementById("sticky-revenue");
-  if (sticky && !window.__relookStickyClosed) sticky.hidden = false;
-  var stickyTitle = document.getElementById("sticky-revenue-title");
-  if (stickyTitle) stickyTitle.textContent = "ISSUE " + issue.label + " 비슷한 코디 · 프롬프트 팩";
+  if (sticky) sticky.hidden = true; /* 실제 수익 링크 연결 전 고정 바 숨김 */
 }
 function applyRoute() {
   var hash = location.hash || "#/";
@@ -1986,6 +2012,7 @@ document.getElementById("issues").innerHTML = ISSUES.map(function (issue, i) {
   return renderIssue(issue, i === 0);
 }).join("");
 renderHomeFeature();
+renderEditorialHome();
 renderSwitch();
 renderToc();
 applyRoute();
