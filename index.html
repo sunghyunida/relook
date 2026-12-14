@@ -505,6 +505,8 @@
       <input class="archive-search" id="archive-search" type="search" placeholder="제목, 소재, 태그 검색" aria-label="아카이브 검색" />
       <div class="archive-sort" id="archive-sort" aria-label="정렬"></div>
     </div>
+    <div class="filter-label">컬렉션</div>
+    <div class="filter-row" id="status-filters" aria-label="컬렉션 필터"></div>
     <div class="filter-label">대분류</div>
     <div class="filter-row" id="category-filters" aria-label="대분류 필터"></div>
     <div class="filter-label">소분류</div>
@@ -627,8 +629,8 @@ var LAYOUTS = {
    ================================================================ */
 var ISSUES = [
   {
-    id: "issue-08", no: "08", label: "No.08",
-    switchMeta: "Latest · 색상 용기 판정",
+    id: "issue-08", no: "08", label: "No.08", status: "mood-test", statusLabel: "초기 무드 테스트",
+    switchMeta: "초기 무드 테스트 · 색상 용기 판정",
     switchTitle: "핫핑크 무대 수트, 낮에 입으면 용기일까 무리일까",
     category: "무대패션", subcategory: "아이돌 무대", tags: ["무대", "핫핑크", "수트", "크리스털 프린지"],
     enTitle: "A Hot-Pink Stage Suit at Noon: Brave or Too Much?",
@@ -778,7 +780,7 @@ var ISSUES = [
   },
 
   {
-    id: "issue-07", no: "07", label: "No.07",
+    id: "issue-07", no: "07", label: "No.07", status: "mood-test", statusLabel: "초기 무드 테스트",
     switchMeta: "Archive · 전통 재해석 판정",
     switchTitle: "붉은 치마에 스니커즈, 사극은 거리에서 살아남을까",
     category: "드라마·영화", subcategory: "사극 재해석", tags: ["드라마", "사극", "한복 재해석", "붉은 치마", "스니커즈"],
@@ -929,7 +931,7 @@ var ISSUES = [
   },
 
   {
-    id: "issue-06", no: "06", label: "No.06",
+    id: "issue-06", no: "06", label: "No.06", status: "mood-test", statusLabel: "초기 무드 테스트",
     switchMeta: "Archive · 믹스매치 판정",
     switchTitle: "후디에 힐, 이 조합은 실수일까 계산일까",
     category: "셀럽·일상", subcategory: "오프듀티", tags: ["셀럽", "오프듀티", "후디", "힐", "새틴 스커트"],
@@ -1077,7 +1079,7 @@ var ISSUES = [
   },
 
   {
-    id: "issue-05", no: "05", label: "No.05",
+    id: "issue-05", no: "05", label: "No.05", status: "mood-test", statusLabel: "초기 무드 테스트",
     switchMeta: "Archive · 코디 해부",
     switchTitle: "공항에서 제일 먼저 보이는 건 얼굴이 아니라 가방이었다",
     category: "공항패션", subcategory: "아이돌 공항", tags: ["공항", "토트백", "블레이저", "와이드 데님"],
@@ -1226,7 +1228,7 @@ var ISSUES = [
 
 
   {
-    id: "issue-04", no: "04", label: "No.04",
+    id: "issue-04", no: "04", label: "No.04", status: "mood-test", statusLabel: "초기 무드 테스트",
     switchMeta: "Archive · 실패 교정",
     switchTitle: "트렌치 벨트, 묶는 위치가 룩을 바꾼다",
     category: "드라마·영화", subcategory: "오피스룩", tags: ["드라마", "오피스룩", "트렌치", "벨트"],
@@ -1375,7 +1377,7 @@ var ISSUES = [
 
 
   {
-    id: "issue-03", no: "03", label: "No.03",
+    id: "issue-03", no: "03", label: "No.03", status: "mood-test", statusLabel: "초기 무드 테스트",
     switchMeta: "Archive · 조명 비교",
     switchTitle: "무대에서 반짝인 은색 재킷, 낮에도 입을까?",
     category: "무대패션", subcategory: "아이돌 무대", tags: ["무대", "실버", "재킷", "조명"],
@@ -1523,7 +1525,7 @@ var ISSUES = [
   },
 
   {
-    id: "issue-02", no: "02", label: "No.02",
+    id: "issue-02", no: "02", label: "No.02", status: "actual-scene", statusLabel: "실제 장면",
     switchMeta: "Archive · 시대 반전",
     switchTitle: "1932년 양장, 2026년에도 입을 수 있을까?",
     category: "드라마·영화", subcategory: "시대극", tags: ["드라마", "시대극", "크림 셋업", "클래식"],
@@ -1673,7 +1675,7 @@ var ISSUES = [
   },
 
   {
-    id: "issue-01", no: "01", label: "No.01",
+    id: "issue-01", no: "01", label: "No.01", status: "actual-scene", statusLabel: "실제 장면",
     switchMeta: "Archive · 가격 반전",
     switchTitle: "15만 원 재킷 vs 229만 원 부츠",
     category: "공항패션", subcategory: "아이돌 공항", tags: ["공항", "올블랙", "퍼 재킷", "부츠"],
@@ -2058,10 +2060,13 @@ function renderIssue(issue, isActive) {
 }
 
 var ARCHIVE_CATEGORIES = ["공항패션", "드라마·영화", "무대패션", "셀럽·일상"];
-var archiveState = { category: "전체", subcategory: "전체", angle: "전체", query: "", sort: "latest", visible: 8 };
+var archiveState = { status: "전체", category: "전체", subcategory: "전체", angle: "전체", query: "", sort: "latest", visible: 8 };
+function isMoodTest(issue) { return issue.status === "mood-test"; }
+function actualSceneIssues() { return ISSUES.filter(function (issue) { return !isMoodTest(issue); }); }
 
 function archiveTaxonomy(issue) {
   return {
+    status: issue.statusLabel || (isMoodTest(issue) ? "초기 무드 테스트" : "실제 장면"),
     category: issue.category || "미분류",
     subcategory: issue.subcategory || "기타",
     angle: (issue.plan && issue.plan.angle) || "기타",
@@ -2092,15 +2097,17 @@ function filteredIssues() {
   var q = archiveState.query.trim().toLowerCase();
   var list = ISSUES.filter(function (issue) {
     var tax = archiveTaxonomy(issue);
+    if (archiveState.status !== "전체" && tax.status !== archiveState.status) return false;
     if (archiveState.category !== "전체" && tax.category !== archiveState.category) return false;
     if (archiveState.subcategory !== "전체" && tax.subcategory !== archiveState.subcategory) return false;
     if (archiveState.angle !== "전체" && tax.angle !== archiveState.angle) return false;
     if (!q) return true;
     var haystack = [issue.label, issue.switchTitle, tax.category, tax.subcategory, tax.angle,
-      issue.plan && issue.plan.material, tax.tags.join(" ")].join(" ").toLowerCase();
+      issue.plan && issue.plan.material, tax.status, tax.tags.join(" ")].join(" ").toLowerCase();
     return haystack.indexOf(q) !== -1;
   });
-  return archiveState.sort === "oldest" ? list.slice().reverse() : list;
+  var sorted = archiveState.sort === "oldest" ? list.slice().reverse() : list;
+  return sorted.filter(function (i) { return !isMoodTest(i); }).concat(sorted.filter(isMoodTest));
 }
 function renderFilterRow(id, key, preferred) {
   document.getElementById(id).innerHTML = archiveOptions(key, preferred).map(function (option) {
@@ -2112,6 +2119,7 @@ function renderFilterRow(id, key, preferred) {
   }).join("");
 }
 function renderArchiveControls() {
+  renderFilterRow("status-filters", "status", ["실제 장면", "초기 무드 테스트"]);
   renderFilterRow("category-filters", "category", ARCHIVE_CATEGORIES);
   renderFilterRow("subcategory-filters", "subcategory");
   renderFilterRow("angle-filters", "angle");
@@ -2129,7 +2137,7 @@ function renderSwitch() {
   var list = filteredIssues();
   var visible = list.slice(0, archiveState.visible);
   document.getElementById("archive-count").textContent =
-    "총 " + ISSUES.length + "호 중 " + list.length + "호 표시";
+    "실제 장면 " + actualSceneIssues().length + "호 · 초기 무드 테스트 " + (ISSUES.length - actualSceneIssues().length) + "호 중 " + list.length + "호 표시";
   document.getElementById("archive-empty").hidden = list.length !== 0;
   var more = document.getElementById("archive-more");
   more.hidden = visible.length >= list.length;
@@ -2138,7 +2146,7 @@ function renderSwitch() {
     var tax = archiveTaxonomy(issue);
     return '<a class="issue-card" href="' + issueHref(issue) + '" aria-label="ISSUE ' + issue.label + ' 열기">' +
       '<span class="thumb"><img src="' + issue.cover.photo.img + '" alt="" loading="lazy" /></span>' +
-      '<span class="body"><span class="meta">ISSUE ' + issue.label + ' · ' + tax.angle + '</span>' +
+      '<span class="body"><span class="meta">ISSUE ' + issue.label + ' · ' + tax.status + ' · ' + tax.angle + '</span>' +
       '<b>' + issue.switchTitle + '</b>' +
       '<span class="tax">' + tax.category + ' · ' + tax.subcategory + '<br />' +
       tax.tags.map(function (tag) { return "#" + tag; }).join(" ") + '</span></span></a>';
@@ -2151,6 +2159,7 @@ function renderSwitch() {
 function issueHref(issue) { return "#/issue/" + issue.no; }
 function archiveHref(state) {
   var params = new URLSearchParams();
+  if (state.status && state.status !== "전체") params.set("status", state.status);
   if (state.category !== "전체") params.set("category", state.category);
   if (state.subcategory !== "전체") params.set("subcategory", state.subcategory);
   if (state.angle !== "전체") params.set("angle", state.angle);
@@ -2166,7 +2175,7 @@ function issueCardHtml(issue) {
   var tax = archiveTaxonomy(issue);
   return '<a class="issue-card" href="' + issueHref(issue) + '">' +
     '<span class="thumb"><img src="' + issue.cover.photo.img + '" alt="" loading="lazy" /></span>' +
-    '<span class="body"><span class="meta">ISSUE ' + issue.label + ' · ' + tax.angle + '</span>' +
+    '<span class="body"><span class="meta">ISSUE ' + issue.label + ' · ' + tax.status + ' · ' + tax.angle + '</span>' +
     '<b>' + issue.switchTitle + '</b><span class="tax">' + tax.category + ' · ' + tax.subcategory +
     '<br />' + tax.tags.map(function (tag) { return "#" + tag; }).join(" ") + '</span></span></a>';
 }
@@ -2175,28 +2184,26 @@ function issueByNo(no) { return ISSUES.filter(function (issue) { return issue.no
 function renderEditorialHome() {
   var picks = [
     { issue: issueByNo("01"), note: "숫자 하나로 공항룩의 무게중심을 뒤집는 가격 반전." },
-    { issue: issueByNo("03"), note: "무대 조명과 낮 거리에서 같은 재킷이 어떻게 달라지는지 비교." },
-    { issue: issueByNo("04"), note: "벨트 위치 하나로 출근룩의 주인공이 바뀌는 실패 교정." }
-  ].filter(function (x) { return x.issue; });
+    { issue: issueByNo("02"), note: "실제 드라마 장면에서 출발한 클래식 양장 재해석." }
+  ].filter(function (x) { return x.issue && !isMoodTest(x.issue); });
   var angleMap = {};
-  ISSUES.forEach(function (issue) {
+  actualSceneIssues().forEach(function (issue) {
     var angle = archiveTaxonomy(issue).angle;
     if (!angleMap[angle]) angleMap[angle] = [];
     angleMap[angle].push(issue);
   });
   var angles = Object.keys(angleMap).map(function (angle) {
-    var state = { category: "전체", subcategory: "전체", angle: angle, query: "", sort: "latest" };
+    var state = { status: "전체", category: "전체", subcategory: "전체", angle: angle, query: "", sort: "latest" };
     return '<a class="angle-collection" href="' + archiveHref(state) + '"><span>' + angle + '</span><small>' + angleMap[angle].length + '호</small></a>';
   }).join("");
   var promptGuides = [
     { kind: "Prompt Lab", issue: issueByNo("01"), title: "가격 반전 컷 프롬프트부터 복사하기" },
     { kind: "Guide", issue: issueByNo("02"), title: "시대 반전 룩을 컷 네 장으로 나누는 법" },
-    { kind: "QC Note", issue: issueByNo("04"), title: "실패 컷을 교정 컷으로 바꾸는 기준" }
-  ].filter(function (x) { return x.issue; }).map(function (x) {
+  ].filter(function (x) { return x.issue && !isMoodTest(x.issue); }).map(function (x) {
     return '<a href="' + issueHref(x.issue) + '"><span class="kind">' + x.kind + ' · ' + x.issue.label + '</span><b>' + x.title + '</b><span class="go">열기 →</span></a>';
   }).join("");
   document.getElementById("editorial-home").innerHTML =
-    '<div class="editorial-head"><h2>에디터 픽</h2><p>처음 온 독자가 RE:LOOK의 각도를 가장 빨리 이해하는 세 호</p></div>' +
+    '<div class="editorial-head"><h2>에디터 픽</h2><p>실제 장면에서 출발한 호만 골랐습니다</p></div>' +
     '<div class="editor-picks">' + picks.map(function (x) {
       var tax = archiveTaxonomy(x.issue);
       return '<a class="editor-pick" href="' + issueHref(x.issue) + '"><span class="thumb"><img src="' + x.issue.cover.photo.img + '" alt="" loading="lazy" /></span>' +
@@ -2206,20 +2213,20 @@ function renderEditorialHome() {
     '<nav class="prompt-guide" aria-label="프롬프트와 가이드 입구">' + promptGuides + '</nav>';
 }
 function renderHomeFeature() {
-  var issue = ISSUES[0];
+  var issue = actualSceneIssues()[0] || ISSUES[0];
   var tax = archiveTaxonomy(issue);
   document.getElementById("home-feature").innerHTML =
-    '<div><div class="kicker">LATEST ISSUE · ' + issue.label + ' · ' + tax.angle + '</div>' +
+    '<div><div class="kicker">LATEST ACTUAL-SCENE ISSUE · ' + issue.label + ' · ' + tax.angle + '</div>' +
     '<h2>' + issue.switchTitle + '</h2><p class="deck">' + issue.cover.deck + '</p>' +
     '<div class="meta-line"><span>' + tax.category + '</span><span>' + tax.subcategory + '</span>' +
     tax.tags.map(function (tag) { return '<span>#' + tag + '</span>'; }).join("") + '</div>' +
     '<a class="read-link" href="' + issueHref(issue) + '">이 호 읽기</a></div>' +
     '<figure><div class="frame"><img src="' + issue.cover.photo.img + '" alt="' + issue.cover.photo.alt + '" /></div>' +
-    '<figcaption class="caption"><b>최신 표지.</b> 전체 컷과 프롬프트는 호 서브페이지에서 봅니다.</figcaption></figure>';
+    '<figcaption class="caption"><b>실제 장면 최신 표지.</b> 전체 컷과 프롬프트는 호 서브페이지에서 봅니다.</figcaption></figure>';
 }
 function relatedIssues(issue) {
   var tax = archiveTaxonomy(issue);
-  return ISSUES.filter(function (other) { return other !== issue; }).map(function (other) {
+  return ISSUES.filter(function (other) { return other !== issue && (isMoodTest(issue) || !isMoodTest(other)); }).map(function (other) {
     var ot = archiveTaxonomy(other);
     var score = 0;
     if (ot.category === tax.category) score += 3;
@@ -2231,9 +2238,9 @@ function relatedIssues(issue) {
 }
 function renderIssueChrome() {
   var tax = archiveTaxonomy(activeIssue);
-  var catState = { category: tax.category, subcategory: "전체", angle: "전체", query: "", sort: "latest" };
-  var subState = { category: tax.category, subcategory: tax.subcategory, angle: "전체", query: "", sort: "latest" };
-  var angleState = { category: "전체", subcategory: "전체", angle: tax.angle, query: "", sort: "latest" };
+  var catState = { status: "전체", category: tax.category, subcategory: "전체", angle: "전체", query: "", sort: "latest" };
+  var subState = { status: "전체", category: tax.category, subcategory: tax.subcategory, angle: "전체", query: "", sort: "latest" };
+  var angleState = { status: "전체", category: "전체", subcategory: "전체", angle: tax.angle, query: "", sort: "latest" };
   document.getElementById("issue-breadcrumb").innerHTML =
     '<a class="back" href="' + archiveHref(archiveState) + '">← 아카이브</a>' +
     '<a href="' + archiveHref(catState) + '">' + tax.category + '</a><span class="sep">/</span>' +
@@ -2288,6 +2295,7 @@ function applyRoute() {
   }
   var query = hash.indexOf("?") !== -1 ? hash.slice(hash.indexOf("?") + 1) : "";
   var params = new URLSearchParams(query);
+  archiveState.status = params.get("status") || "전체";
   archiveState.category = params.get("category") || "전체";
   archiveState.subcategory = params.get("subcategory") || "전체";
   archiveState.angle = params.get("angle") || "전체";
