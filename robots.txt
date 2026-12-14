@@ -1,5 +1,3 @@
 User-agent: *
 Allow: /
 Sitemap: https://sunghyunida.github.io/relook/sitemap.xml
-
-# RE:LOOK issues 01-08
